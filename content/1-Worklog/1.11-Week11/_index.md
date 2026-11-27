@@ -1,57 +1,64 @@
 ---
 title: "Week 11 Worklog"
-date: 2024-01-01
-weight: 2
+date: 2026-11-23
+weight: 11
 chapter: false
 pre: " <b> 1.11. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 11 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Develop the web interface for all three scanning modes.
+* Integrate frontend requests with the backend APIs.
+* Deploy and configure detection workers.
+* Review credential protection and operational cost.
+* Validate end-to-end request processing.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Develop the web interface using HTML, CSS and JavaScript <br> - Create input forms for URL, email and file scans <br> - Review client-side input validation <br> - Prepare result and error display components | 23/11/2026 | 23/11/2026 | [Frontend source](https://github.com/thgdoge/AWS-Phishing-Detection) |
+| 3 | - Connect the frontend to API Gateway using API_BASE <br> - Implement scan submission and job ID handling <br> - Implement direct S3 file upload using the presigned URL <br> - Review browser error and upload handling | 24/11/2026 | 24/11/2026 | [Frontend source](https://github.com/thgdoge/AWS-Phishing-Detection) <br> User guide |
+| 4 | - Implement asynchronous result polling <br> - Display job progress and Trust Score <br> - Present risk level, confidence and Vietnamese explanations <br> - Review SCAN ERROR and incomplete results in the interface | 25/11/2026 | 25/11/2026 | [Frontend source](https://github.com/thgdoge/AWS-Phishing-Detection) <br> Project README |
+| 5 | - Package worker code using build_zip.py <br> - Configure Lambda handlers, memory and timeout settings <br> - Configure environment variables or SSM SecureString parameters <br> - Review IAM permissions and avoid committing API keys | 26/11/2026 | 26/11/2026 | [Backend source](https://github.com/thgdoge/AWS-Phishing-Detection) <br> User guide |
+| 6 | - Test the complete browser-to-backend workflow <br> - Review logs and queue processing during test scans <br> - Check cache behavior, TTL and S3 lifecycle settings <br> - Review API usage and cost-control settings | 27/11/2026 | 27/11/2026 | [Project README](https://github.com/thgdoge/AWS-Phishing-Detection) <br> User guide |
 
 ### Week 11 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Prepared the frontend for URL, email and file submission, including:
+  * HTML, CSS and JavaScript interface
+  * URL scanning form
+  * Email scanning form
+  * File upload form
+  * Client-side input validation
+  * Result and error display components
 
-* Successfully created and configured an AWS Free Tier account.
+* Connected the UI to asynchronous API processing and result display, including:
+  * Amazon API Gateway integration
+  * Scan request submission
+  * Job ID handling
+  * Amazon S3 presigned URL uploads
+  * Asynchronous result polling
+  * Trust Score visualization
+  * Risk classification and confidence levels
+  * Vietnamese risk explanations
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+* Reviewed worker packaging, deployment and credential configuration, including:
+  * Worker deployment packages
+  * Lambda handlers
+  * Memory and timeout settings
+  * Environment variables
+  * SSM SecureString parameters
+  * IAM permissions
+  * API key protection
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Established end-to-end validation scenarios and cost-control checks, including:
+  * Browser-to-backend workflow
+  * Application logs
+  * Amazon SQS message processing
+  * DynamoDB cache behavior
+  * Time to Live (TTL)
+  * Amazon S3 lifecycle settings
+  * External API usage
+  * Operational cost control

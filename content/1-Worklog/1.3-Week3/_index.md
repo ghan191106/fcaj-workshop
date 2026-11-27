@@ -1,57 +1,69 @@
 ---
 title: "Week 3 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-09-28
+weight: 3
 chapter: false
 pre: " <b> 1.3. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 3 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Understand Amazon ElastiCache and AWS networking.
+* Understand Amazon CloudFront and Lambda@Edge.
+* Understand Windows workloads on AWS and AWS Managed Microsoft AD.
+* Understand highly available web applications and VM Import/Export.
+* Understand AWS DMS and SCT, AWS Elastic Disaster Recovery and AWS Lambda automation.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Learn about Amazon ElastiCache <br>&emsp; + Cache engines <br>&emsp; + Endpoints <br>&emsp; + TTL <br> - Review cache integration and expiration behavior <br> - Learn about AWS networking <br>&emsp; + Subnets <br>&emsp; + Routing <br>&emsp; + Connectivity <br> - Inspect network paths and test connectivity in the workshop environment | 28/09/2026 | 28/09/2026 | <https://000061.awsfcaj.com/> <br> <https://000092.awsfcaj.com/> |
+| 3 | - Learn about Amazon CloudFront <br>&emsp; + Origins <br>&emsp; + Cache behaviors <br>&emsp; + Distributions <br> - Configure a distribution and inspect cached content <br> - Learn about Lambda@Edge <br>&emsp; + Request and response events <br>&emsp; + Edge functions <br> - Review edge function associations and request processing | 29/09/2026 | 29/09/2026 | <https://000094.awsfcaj.com/> <br> <https://000130.awsfcaj.com/> |
+| 4 | - Learn about Windows workloads on AWS <br>&emsp; + Windows EC2 <br>&emsp; + Remote desktop <br>&emsp; + Security groups <br> - Explore Windows instance configuration <br> - Learn about AWS Managed Microsoft AD <br>&emsp; + Directories <br>&emsp; + Domain joining <br>&emsp; + DNS <br> - Review directory deployment and domain integration | 30/09/2026 | 30/09/2026 | <https://000093.awsfcaj.com/> <br> <https://000095.awsfcaj.com/> |
+| 5 | - Learn about highly available web applications <br>&emsp; + Load balancers <br>&emsp; + Auto Scaling <br>&emsp; + Multiple Availability Zones <br> - Review application failover and health checks <br> - Learn about VM Import/Export <br>&emsp; + VM images <br>&emsp; + Import tasks <br>&emsp; + IAM permissions <br> - Review the virtual machine import workflow | 01/10/2026 | 01/10/2026 | <https://000101.awsfcaj.com/> <br> <https://000014.awsfcaj.com/> |
+| 6 | - Learn about AWS DMS and SCT <br>&emsp; + Source and target endpoints <br>&emsp; + Schema conversion <br>&emsp; + Migration tasks <br> - Explore database migration steps and validation <br> - Learn about AWS Elastic Disaster Recovery <br>&emsp; + Replication <br>&emsp; + Recovery instances <br>&emsp; + Recovery drills <br> - Review replication and recovery procedures <br> - Learn about AWS Lambda automation <br>&emsp; + Functions <br>&emsp; + Triggers <br>&emsp; + Execution roles <br> - Create a simple automation function and inspect its logs | 02/10/2026 | 02/10/2026 | <https://000043.awsfcaj.com/> <br> <https://000100.awsfcaj.com/> <br> <https://000022.awsfcaj.com/> |
 
 ### Week 3 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Developed an understanding of Amazon ElastiCache and AWS networking, including:
+  * Cache engines
+  * Cache endpoints
+  * Time to Live (TTL)
+  * Subnets
+  * Routing
+  * Network connectivity
 
-* Successfully created and configured an AWS Free Tier account.
+* Developed an understanding of Amazon CloudFront and Lambda@Edge, including:
+  * CloudFront origins
+  * Cache behaviors
+  * Distributions
+  * Request and response events
+  * Edge functions
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+* Developed an understanding of Windows workloads on AWS and AWS Managed Microsoft AD, including:
+  * Windows EC2 instances
+  * Remote desktop
+  * Security groups
+  * Directories
+  * Domain joining
+  * DNS
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
+* Developed an understanding of highly available web applications and VM Import/Export, including:
+  * Load balancers
+  * Auto Scaling
+  * Multiple Availability Zones
+  * VM images
+  * Import tasks
+  * IAM permissions
 
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Developed an understanding of AWS DMS and SCT, AWS Elastic Disaster Recovery and AWS Lambda automation, including:
+  * Source and target endpoints
+  * Schema conversion
+  * Migration tasks
+  * Replication
+  * Recovery instances
+  * Recovery drills
+  * Lambda functions
+  * Triggers
+  * Execution roles

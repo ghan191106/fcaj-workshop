@@ -1,57 +1,66 @@
 ---
 title: "Week 12 Worklog"
-date: 2024-01-01
-weight: 2
+date: 2026-11-30
+weight: 12
 chapter: false
 pre: " <b> 1.12. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 12 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Evaluate the integrated phishing detection system.
+* Review functional and regression test cases.
+* Analyze security, reliability and cost limitations.
+* Complete technical documentation and project presentation materials.
+* Prepare the final demonstration and handover.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Review backend unit tests and test organization <br> - Run local offline tests for link, email and file detectors <br> - Check scoring boundaries and duplicate indicators <br> - Record expected and observed results for review | 30/11/2026 | 30/11/2026 | [Unit tests](https://github.com/thgdoge/AWS-Phishing-Detection) <br> User guide |
+| 3 | - Prepare end-to-end test scenarios for all scan types <br> - Review benign and simulated suspicious samples <br> - Check result explanations and confidence levels <br> - Document unexpected results and potential false positives | 01/12/2026 | 01/12/2026 | [Unit tests](https://github.com/thgdoge/AWS-Phishing-Detection) <br> Project README |
+| 4 | - Review failure and recovery scenarios <br> - Test or simulate external API errors and rate limits <br> - Review cache serialization issue documented in the README <br> - Check queue retry behavior and error reporting | 02/12/2026 | 02/12/2026 | [Project README](https://github.com/thgdoge/AWS-Phishing-Detection) <br> Backend source |
+| 5 | - Complete the project report and architecture explanation <br> - Document AWS services, API operations and scoring logic <br> - Describe security and cost optimization considerations <br> - Record limitations: <br>&emsp; + Rule-based NLP <br>&emsp; + YARA-lite <br>&emsp; + Optional ClamAV <br>&emsp; + Unavailable PDF export | 03/12/2026 | 03/12/2026 | [Project README](https://github.com/thgdoge/AWS-Phishing-Detection) <br> User guide |
+| 6 | - Prepare the final presentation and demonstration flow <br> - Review the repository and user guide <br> - Rehearse URL, email and file scan scenarios using safe samples <br> - Summarize project outcomes, limitations and future improvements | 04/12/2026 | 04/12/2026 | [Project README](https://github.com/thgdoge/AWS-Phishing-Detection) <br> User guide |
 
-### Week 12 Achievements:
+### Week 12 Expected Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Prepare functional, regression and end-to-end evaluation scenarios, including:
+  * URL detection testing
+  * Email detection testing
+  * File detection testing
+  * Trust Score classification boundaries
+  * Indicator deduplication
+  * False-positive analysis
+  * Result explanations and confidence levels
 
-* Successfully created and configured an AWS Free Tier account.
+* Review known limitations and failure-handling requirements, including:
+  * External API errors
+  * API rate limits
+  * Cache serialization
+  * Queue retry behavior
+  * Error reporting
+  * Rule-based NLP limitations
+  * YARA-lite detection
+  * Optional ClamAV integration
+  * Unavailable PDF export
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+* Consolidate architecture, detection logic and deployment documentation, including:
+  * AWS serverless architecture
+  * AWS service responsibilities
+  * API operations
+  * Detection workflows
+  * Trust Score mechanism
+  * Security considerations
+  * Cost optimization
+  * Project limitations
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Prepare final presentation and demonstration materials, including:
+  * Project report
+  * Architecture explanation
+  * Presentation slides
+  * User guide
+  * URL, email and file scanning demonstrations
+  * Project outcomes
+  * Future improvements

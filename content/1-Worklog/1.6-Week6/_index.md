@@ -1,57 +1,72 @@
 ---
 title: "Week 6 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-10-19
+weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 6 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Understand AWS KMS, Amazon Macie and Secrets Manager.
+* Understand AWS Firewall Manager, Amazon GuardDuty and EC2 Image Builder.
+* Understand Amazon Cognito cross-domain authentication and S3 security.
+* Understand AWS Backup and VPC Peering.
+* Understand AWS Transit Gateway and Amazon SQS and SNS.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Learn about AWS KMS <br>&emsp; + Keys <br>&emsp; + Key policies <br>&emsp; + Encryption <br> - Explore encryption and authorized key usage <br> - Learn about Amazon Macie <br>&emsp; + Sensitive data discovery <br>&emsp; + Findings <br> - Review S3 data classification and sample findings <br> - Learn about Secrets Manager <br>&emsp; + Secrets <br>&emsp; + Permissions <br>&emsp; + Rotation <br> - Explore secure credential storage and retrieval | 19/10/2026 | 19/10/2026 | <https://000033.awsfcaj.com/> <br> <https://000090.awsfcaj.com/> <br> <https://000096.awsfcaj.com/> |
+| 3 | - Learn about AWS Firewall Manager <br>&emsp; + Security policies <br>&emsp; + Centralized administration <br> - Review centralized policy management requirements <br> - Learn about Amazon GuardDuty <br>&emsp; + Detectors <br>&emsp; + Findings <br>&emsp; + Threat detection <br> - Explore sample findings and response considerations <br> - Learn about EC2 Image Builder <br>&emsp; + Image pipelines <br>&emsp; + Components <br>&emsp; + Patching <br> - Review automated image maintenance | 20/10/2026 | 20/10/2026 | <https://000097.awsfcaj.com/> <br> <https://000098.awsfcaj.com/> <br> <https://000099.awsfcaj.com/> |
+| 4 | - Learn about Amazon Cognito cross-domain authentication <br>&emsp; + User pools <br>&emsp; + Identity tokens <br>&emsp; + Application clients <br> - Review authentication and cross-domain access <br> - Learn about S3 security <br>&emsp; + Block Public Access <br>&emsp; + Bucket policies <br>&emsp; + Encryption <br> - Inspect bucket security settings and least-privilege access | 21/10/2026 | 21/10/2026 | <https://000141.awsfcaj.com/> <br> <https://000069.awsfcaj.com/> |
+| 5 | - Learn about AWS Backup <br>&emsp; + Backup plans <br>&emsp; + Vaults <br>&emsp; + Retention <br> - Configure a sample backup plan and review recovery options <br> - Learn about VPC Peering <br>&emsp; + Peering connections <br>&emsp; + Route tables <br>&emsp; + CIDR ranges <br> - Review private connectivity between VPCs | 22/10/2026 | 22/10/2026 | <https://000013.awsfcaj.com/> <br> <https://000019.awsfcaj.com/> |
+| 6 | - Learn about AWS Transit Gateway <br>&emsp; + Attachments <br>&emsp; + Route tables <br>&emsp; + Centralized routing <br> - Explore hub-and-spoke networking <br> - Learn about Amazon SQS and SNS <br>&emsp; + Queues <br>&emsp; + Topics <br>&emsp; + Subscriptions <br>&emsp; + Message delivery <br> - Publish a test message and inspect queue processing | 23/10/2026 | 23/10/2026 | <https://000020.awsfcaj.com/> <br> <https://000077.awsfcaj.com/> |
 
 ### Week 6 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Developed an understanding of AWS KMS, Amazon Macie and Secrets Manager, including:
+  * Encryption keys
+  * Key policies
+  * Encryption
+  * Sensitive data discovery
+  * Security findings
+  * Secrets management
+  * Permissions
+  * Secret rotation
 
-* Successfully created and configured an AWS Free Tier account.
+* Developed an understanding of AWS Firewall Manager, Amazon GuardDuty and EC2 Image Builder, including:
+  * Security policies
+  * Centralized administration
+  * GuardDuty detectors
+  * Security findings
+  * Threat detection
+  * Image pipelines
+  * Components
+  * Patching
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+* Developed an understanding of Amazon Cognito cross-domain authentication and S3 security, including:
+  * User pools
+  * Identity tokens
+  * Application clients
+  * Block Public Access
+  * Bucket policies
+  * Encryption
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
+* Developed an understanding of AWS Backup and VPC Peering, including:
+  * Backup plans
+  * Backup vaults
+  * Retention
+  * Peering connections
+  * Route tables
+  * CIDR ranges
 
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Developed an understanding of AWS Transit Gateway and Amazon SQS and SNS, including:
+  * Transit Gateway attachments
+  * Route tables
+  * Centralized routing
+  * SQS queues
+  * SNS topics
+  * Subscriptions
+  * Message delivery

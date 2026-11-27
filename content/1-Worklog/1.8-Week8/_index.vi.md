@@ -1,59 +1,55 @@
 ---
-title: "Worklog Tuần 8"
-date: 2024-01-01
-weight: 1
+title: "Nhật ký công việc tuần 8"
+date: 2026-11-02
+weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 8:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Thiết lập các tài nguyên Serverless cốt lõi.
+* Triển khai cơ chế gửi Job và truy xuất trạng thái bất đồng bộ.
+* Cấu hình Cache cơ sở dữ liệu và cơ chế tải file trực tiếp.
+* Kiểm tra quyền IAM và cơ chế xử lý lỗi.
+* Kiểm tra khả năng tích hợp Backend.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Các công việc cần thực hiện trong tuần:
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
+| --- | --- | --- | --- | --- |
+| 2 | - Cấu hình các bảng DynamoDB để lưu trữ Scan Jobs và kết quả Cache <br>&emsp; + PhishingScanJobs <br>&emsp; + PhishingScanCache <br> - Xác định Job ID và Cache Keys <br> - Kiểm tra TTL và công suất được cấp phát | 02/11/2026 | 02/11/2026 | [Project README](https://github.com/thgdoge/AWS-Phishing-Detection) <br> User guide |
+| 3 | - Cấu hình các Amazon SQS Queues <br>&emsp; + phishing-fast-queue <br>&emsp; + phishing-file-queue <br>&emsp; + phishing-dlq <br> - Kiểm tra Visibility Timeout và cơ chế chuyển thông điệp đến Dead-Letter Queue | 03/11/2026 | 03/11/2026 | [Project README](https://github.com/thgdoge/AWS-Phishing-Detection) <br> User guide |
+| 4 | - Phát triển luồng tiếp nhận yêu cầu trong ingest_lambda.py <br> - Kiểm tra loại quét và Payload <br> - Tạo Cache Keys bằng SHA-256 và kiểm tra kết quả đã lưu trữ <br> - Tạo Jobs và chuyển thông điệp đến Queue tương ứng | 04/11/2026 | 04/11/2026 | [Backend source](https://github.com/thgdoge/AWS-Phishing-Detection) |
+| 5 | - Cấu hình Amazon S3 để tải file lên và lưu Audit Logs tùy chọn <br> - Triển khai luồng tải file bằng Presigned URL <br> - Kiểm tra quyền truy cập Object và Lifecycle Rules <br> - Cấu hình quyền truy cập cho Workers bằng IAM Roles | 05/11/2026 | 05/11/2026 | [Project README](https://github.com/thgdoge/AWS-Phishing-Detection) <br> User guide |
+| 6 | - Phát triển luồng truy xuất trạng thái trong status_lambda.py <br> - Cấu hình API Gateway HTTP API Routes và CORS <br> - Kiểm thử cơ chế gửi Job và truy xuất trạng thái bằng các Request mẫu <br> - Kiểm tra cơ chế xử lý lỗi và chuyển đổi trạng thái | 06/11/2026 | 06/11/2026 | [Backend source](https://github.com/thgdoge/AWS-Phishing-Detection) <br> User guide |
 
-### Kết quả đạt được tuần 8:
+### Kết quả đạt được trong tuần 8:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Xây dựng luồng Backend bất đồng bộ cốt lõi, bao gồm:
+  * Gửi yêu cầu quét
+  * Kiểm tra dữ liệu đầu vào
+  * Tạo Jobs
+  * Định tuyến thông điệp
+  * Truy xuất trạng thái Job
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+* Xác định các Queue riêng biệt cho Fast Scan và File Scan, bao gồm:
+  * phishing-fast-queue
+  * phishing-file-queue
+  * phishing-dlq
+  * Visibility Timeout
+  * Dead-Letter Routing
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+* Chuẩn bị cơ chế lưu trữ Jobs và Cache trên DynamoDB, bao gồm:
+  * Bảng PhishingScanJobs
+  * Bảng PhishingScanCache
+  * Cache Keys bằng SHA-256
+  * Time to Live (TTL)
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Kiểm tra khả năng tích hợp tải file trực tiếp và truy xuất trạng thái, bao gồm:
+  * Amazon S3 Presigned URLs
+  * Quyền truy cập IAM
+  * S3 Lifecycle Rules
+  * API Gateway HTTP API Routes
+  * Cross-Origin Resource Sharing (CORS)
+  * Xử lý lỗi và chuyển đổi trạng thái Job

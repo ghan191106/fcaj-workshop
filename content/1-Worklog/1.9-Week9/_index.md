@@ -1,57 +1,58 @@
 ---
 title: "Week 9 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-09
+weight: 9
 chapter: false
 pre: " <b> 1.9. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 9 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Implement URL and email analysis modules.
+* Integrate external URL reputation services.
+* Analyze email headers and text-based phishing indicators.
+* Combine findings from embedded links and attachments.
+* Prepare local tests for detection logic.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Develop URL structure checks <br>&emsp; + HTTPS usage and suspicious tokens <br>&emsp; + IP-based URLs and abnormal hostnames <br>&emsp; + Brand impersonation and shortened links <br> - Review normalization and extracted indicators | 09/11/2026 | 09/11/2026 | [Detection modules](https://github.com/thgdoge/AWS-Phishing-Detection) |
+| 3 | - Develop domain and landing-page checks <br> - Review RDAP domain age information <br> - Analyze redirect chains and certificate information <br> - Inspect landing pages for password forms without submitting credentials | 10/11/2026 | 10/11/2026 | [Detection modules](https://github.com/thgdoge/AWS-Phishing-Detection) <br> Shared modules |
+| 4 | - Integrate URL reputation lookups <br>&emsp; + VirusTotal <br>&emsp; + Google Safe Browsing <br>&emsp; + URLhaus <br> - Handle missing keys, rate limits and network failures | 11/11/2026 | 11/11/2026 | [Shared modules](https://github.com/thgdoge/AWS-Phishing-Detection) <br> User guide |
+| 5 | - Develop email parsing and header analysis <br> - Review SPF, DKIM and DMARC results in existing headers <br> - Check Reply-To, Return-Path and display-name inconsistencies <br> - Identify urgency and sensitive-information requests in English and Vietnamese | 12/11/2026 | 12/11/2026 | [Detection modules](https://github.com/thgdoge/AWS-Phishing-Detection) |
+| 6 | - Extract and analyze links from email content <br> - Compare displayed link text with actual destinations <br> - Review attachment-related findings <br> - Run offline tests with benign and simulated phishing samples | 13/11/2026 | 13/11/2026 | [Detection modules](https://github.com/thgdoge/AWS-Phishing-Detection) <br> Unit tests |
 
 ### Week 9 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Developed URL and email detection workflows based on the documented indicators, including:
+  * HTTPS usage
+  * Suspicious URL tokens
+  * IP-based URLs and abnormal hostnames
+  * Brand impersonation
+  * Shortened links
+  * Email header inconsistencies
 
-* Successfully created and configured an AWS Free Tier account.
+* Reviewed domain, reputation and email authentication evidence, including:
+  * RDAP domain age information
+  * Redirect chains
+  * Certificate information
+  * VirusTotal
+  * Google Safe Browsing
+  * URLhaus
+  * SPF, DKIM and DMARC results
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+* Combined multiple indicators into structured findings, including:
+  * Suspicious URL characteristics
+  * Email authentication results
+  * Sender information inconsistencies
+  * Sensitive-information requests
+  * Embedded links and attachment-related findings
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Prepared tests for offline detection and external-source failures, including:
+  * Benign samples
+  * Simulated phishing samples
+  * Missing API keys
+  * External API rate limits
+  * Network failures

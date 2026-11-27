@@ -1,57 +1,68 @@
 ---
 title: "Week 2 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-09-21
+weight: 2
 chapter: false
 pre: " <b> 1.2. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 2 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Understand Amazon EC2 and EC2 instance profiles.
+* Understand AWS Cloud9 and Amazon S3 static website hosting.
+* Understand Amazon RDS, Amazon Lightsail and Lightsail Containers.
+* Understand EC2 Auto Scaling and Amazon CloudWatch.
+* Understand Amazon Route 53, AWS CLI and Amazon DynamoDB.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Learn about Amazon EC2 <br>&emsp; + AMI <br>&emsp; + Instance types <br>&emsp; + EBS volumes <br>&emsp; + Security groups <br> - Launch an EC2 instance and test remote connectivity <br> - Learn about EC2 instance profiles <br>&emsp; + IAM roles <br>&emsp; + Temporary credentials <br> - Attach an IAM role to an instance and test authorized AWS API access | 21/09/2026 | 21/09/2026 | <https://000004.awsfcaj.com/> <br> <https://000048.awsfcaj.com/> |
+| 3 | - Learn about AWS Cloud9 <br>&emsp; + IDE <br>&emsp; + Terminal <br>&emsp; + AWS development environment <br> - Explore the workshop setup and review alternative environments if Cloud9 is unavailable <br> - Learn about Amazon S3 static website hosting <br>&emsp; + Buckets <br>&emsp; + Objects <br>&emsp; + Website endpoints <br>&emsp; + Access policies <br> - Upload website files and review hosting permissions | 22/09/2026 | 22/09/2026 | <https://000049.awsfcaj.com/> <br> <https://000057.awsfcaj.com/> |
+| 4 | - Learn about Amazon RDS <br>&emsp; + DB engines <br>&emsp; + Subnet groups <br>&emsp; + Database endpoints <br> - Create a test database and review connection settings <br> - Learn about Amazon Lightsail <br>&emsp; + Instances <br>&emsp; + Networking <br>&emsp; + Blueprints <br> - Explore simplified instance deployment <br> - Learn about Lightsail Containers <br>&emsp; + Container images <br>&emsp; + Deployments <br>&emsp; + Endpoints <br> - Review container service deployment and endpoint configuration | 23/09/2026 | 23/09/2026 | <https://000005.awsfcaj.com/> <br> <https://000045.awsfcaj.com/> <br> <https://000046.awsfcaj.com/> |
+| 5 | - Learn about EC2 Auto Scaling <br>&emsp; + Launch templates <br>&emsp; + Scaling groups <br>&emsp; + Scaling policies <br> - Configure a scaling policy and inspect scaling activity <br> - Learn about Amazon CloudWatch <br>&emsp; + Metrics <br>&emsp; + Alarms <br>&emsp; + Dashboards <br> - Create a dashboard and review alarm thresholds | 24/09/2026 | 24/09/2026 | <https://000006.awsfcaj.com/> <br> <https://000008.awsfcaj.com/> |
+| 6 | - Learn about Amazon Route 53 <br>&emsp; + Hosted zones <br>&emsp; + DNS records <br>&emsp; + Hybrid resolution <br> - Explore DNS resolution between networks <br> - Learn about AWS CLI <br>&emsp; + Profiles <br>&emsp; + Regions <br>&emsp; + Commands <br> - Configure the CLI and list authorized resources <br> - Learn about Amazon DynamoDB <br>&emsp; + Partition keys <br>&emsp; + Sort keys <br>&emsp; + Items <br> - Create a table and practice basic item operations | 25/09/2026 | 25/09/2026 | <https://000010.awsfcaj.com/> <br> <https://000011.awsfcaj.com/> <br> <https://000060.awsfcaj.com/> |
 
 ### Week 2 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Developed an understanding of Amazon EC2 and EC2 instance profiles, including:
+  * Amazon Machine Images (AMI)
+  * Instance types
+  * EBS volumes
+  * Security groups
+  * IAM roles
+  * Temporary credentials
 
-* Successfully created and configured an AWS Free Tier account.
+* Developed an understanding of AWS Cloud9 and Amazon S3 static website hosting, including:
+  * AWS Cloud9 IDE and terminal
+  * AWS development environment
+  * S3 buckets and objects
+  * Website endpoints
+  * Access policies
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+* Developed an understanding of Amazon RDS, Amazon Lightsail and Lightsail Containers, including:
+  * Database engines
+  * Subnet groups
+  * Database endpoints
+  * Lightsail instances
+  * Networking and blueprints
+  * Container images
+  * Container deployments and endpoints
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
+* Developed an understanding of EC2 Auto Scaling and Amazon CloudWatch, including:
+  * Launch templates
+  * Scaling groups
+  * Scaling policies
+  * CloudWatch metrics
+  * Alarms
+  * Dashboards
 
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Developed an understanding of Amazon Route 53, AWS CLI and Amazon DynamoDB, including:
+  * Hosted zones
+  * DNS records
+  * Hybrid resolution
+  * AWS CLI profiles, regions and commands
+  * DynamoDB partition keys
+  * Sort keys
+  * Items

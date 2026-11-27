@@ -1,58 +1,72 @@
 ---
-title: "Worklog Tuần 6"
-date: 2024-01-01
-weight: 1
+title: "Nhật ký công việc tuần 6"
+date: 2026-10-19
+weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 6:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Hiểu về AWS KMS, Amazon Macie và AWS Secrets Manager.
+* Hiểu về AWS Firewall Manager, Amazon GuardDuty và EC2 Image Builder.
+* Hiểu về xác thực liên miền bằng Amazon Cognito và bảo mật Amazon S3.
+* Hiểu về AWS Backup và VPC Peering.
+* Hiểu về AWS Transit Gateway, Amazon SQS và Amazon SNS.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Các công việc cần thực hiện trong tuần:
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
+| --- | --- | --- | --- | --- |
+| 2 | - Tìm hiểu AWS KMS <br>&emsp; + Khóa mã hóa <br>&emsp; + Key Policies <br>&emsp; + Mã hóa dữ liệu <br> - Khám phá cơ chế mã hóa và sử dụng khóa được cấp quyền <br> - Tìm hiểu Amazon Macie <br>&emsp; + Phát hiện dữ liệu nhạy cảm <br>&emsp; + Findings <br> - Kiểm tra phân loại dữ liệu S3 và Findings mẫu <br> - Tìm hiểu Secrets Manager <br>&emsp; + Secrets <br>&emsp; + Permissions <br>&emsp; + Rotation <br> - Khám phá cơ chế lưu trữ và truy xuất thông tin xác thực an toàn | 19/10/2026 | 19/10/2026 | <https://000033.awsfcaj.com/> <br> <https://000090.awsfcaj.com/> <br> <https://000096.awsfcaj.com/> |
+| 3 | - Tìm hiểu AWS Firewall Manager <br>&emsp; + Chính sách bảo mật <br>&emsp; + Quản trị tập trung <br> - Kiểm tra yêu cầu quản lý chính sách tập trung <br> - Tìm hiểu Amazon GuardDuty <br>&emsp; + Detectors <br>&emsp; + Findings <br>&emsp; + Phát hiện mối đe dọa <br> - Khám phá Findings mẫu và các phương án phản ứng <br> - Tìm hiểu EC2 Image Builder <br>&emsp; + Image Pipelines <br>&emsp; + Components <br>&emsp; + Patching <br> - Kiểm tra cơ chế bảo trì Image tự động | 20/10/2026 | 20/10/2026 | <https://000097.awsfcaj.com/> <br> <https://000098.awsfcaj.com/> <br> <https://000099.awsfcaj.com/> |
+| 4 | - Tìm hiểu xác thực liên miền bằng Amazon Cognito <br>&emsp; + User Pools <br>&emsp; + Identity Tokens <br>&emsp; + Application Clients <br> - Kiểm tra cơ chế xác thực và truy cập liên miền <br> - Tìm hiểu bảo mật Amazon S3 <br>&emsp; + Block Public Access <br>&emsp; + Bucket Policies <br>&emsp; + Mã hóa dữ liệu <br> - Kiểm tra cấu hình bảo mật Bucket và quyền truy cập tối thiểu | 21/10/2026 | 21/10/2026 | <https://000141.awsfcaj.com/> <br> <https://000069.awsfcaj.com/> |
+| 5 | - Tìm hiểu AWS Backup <br>&emsp; + Backup Plans <br>&emsp; + Backup Vaults <br>&emsp; + Thời gian lưu giữ <br> - Cấu hình kế hoạch sao lưu mẫu và kiểm tra các tùy chọn phục hồi <br> - Tìm hiểu VPC Peering <br>&emsp; + Peering Connections <br>&emsp; + Route Tables <br>&emsp; + CIDR Ranges <br> - Kiểm tra kết nối riêng tư giữa các VPC | 22/10/2026 | 22/10/2026 | <https://000013.awsfcaj.com/> <br> <https://000019.awsfcaj.com/> |
+| 6 | - Tìm hiểu AWS Transit Gateway <br>&emsp; + Attachments <br>&emsp; + Route Tables <br>&emsp; + Định tuyến tập trung <br> - Khám phá mô hình mạng Hub-and-Spoke <br> - Tìm hiểu Amazon SQS và SNS <br>&emsp; + Queues <br>&emsp; + Topics <br>&emsp; + Subscriptions <br>&emsp; + Phân phối thông điệp <br> - Gửi thông điệp thử nghiệm và kiểm tra quy trình xử lý Queue | 23/10/2026 | 23/10/2026 | <https://000020.awsfcaj.com/> <br> <https://000077.awsfcaj.com/> |
 
-### Kết quả đạt được tuần 6:
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### Kết quả đạt được trong tuần 6:
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+* Hiểu về AWS KMS, Amazon Macie và AWS Secrets Manager, bao gồm:
+  * Khóa mã hóa
+  * Key Policies
+  * Mã hóa dữ liệu
+  * Phát hiện dữ liệu nhạy cảm
+  * Security Findings
+  * Quản lý Secrets
+  * Permissions
+  * Secret Rotation
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+* Hiểu về AWS Firewall Manager, Amazon GuardDuty và EC2 Image Builder, bao gồm:
+  * Chính sách bảo mật
+  * Quản trị tập trung
+  * GuardDuty Detectors
+  * Security Findings
+  * Phát hiện mối đe dọa
+  * Image Pipelines
+  * Components
+  * Patching
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
+* Hiểu về xác thực liên miền bằng Amazon Cognito và bảo mật Amazon S3, bao gồm:
+  * User Pools
+  * Identity Tokens
+  * Application Clients
+  * Block Public Access
+  * Bucket Policies
+  * Mã hóa dữ liệu
 
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
+* Hiểu về AWS Backup và VPC Peering, bao gồm:
+  * Backup Plans
+  * Backup Vaults
+  * Thời gian lưu giữ
+  * Peering Connections
+  * Route Tables
+  * CIDR Ranges
 
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Hiểu về AWS Transit Gateway, Amazon SQS và SNS, bao gồm:
+  * Transit Gateway Attachments
+  * Route Tables
+  * Định tuyến tập trung
+  * SQS Queues
+  * SNS Topics
+  * Subscriptions
+  * Phân phối thông điệp

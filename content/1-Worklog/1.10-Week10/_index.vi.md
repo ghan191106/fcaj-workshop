@@ -1,59 +1,61 @@
 ---
-title: "Worklog Tuần 10"
-date: 2024-01-01
-weight: 2
+title: "Nhật ký công việc tuần 10"
+date: 2026-11-16
+weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 10:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Phát triển luồng phân tích file và kiểm tra độ tin cậy.
+* Triển khai cơ chế đánh giá rủi ro tập trung dựa trên luật.
+* Xác định cơ chế đánh giá độ tin cậy và phân loại điểm số.
+* Tích hợp Fast Detection Worker và File Detection Worker.
+* Kiểm tra các hạn chế của cơ chế phát hiện và các trường hợp đặc biệt.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Các công việc cần thực hiện trong tuần:
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
+| --- | --- | --- | --- | --- |
+| 2 | - Phát triển cơ chế nhận diện và kiểm tra file <br> - Tính toán giá trị Hash SHA-256 và MD5 <br> - So sánh phần mở rộng file với Magic Bytes <br> - Nhận diện tên file gây hiểu nhầm và file có phần mở rộng kép | 16/11/2026 | 16/11/2026 | [Detection modules](https://github.com/thgdoge/AWS-Phishing-Detection) |
+| 3 | - Kiểm tra các dấu hiệu trong nội dung tĩnh <br>&emsp; + Dấu hiệu Office Macro và Remote Template <br>&emsp; + Nội dung PDF có khả năng thực thi và các mục trong file nén <br>&emsp; + Biểu mẫu nhập mật khẩu HTML <br> - Đánh giá Entropy và các Findings dựa trên mẫu Byte bằng YARA-lite | 17/11/2026 | 17/11/2026 | [Detection modules](https://github.com/thgdoge/AWS-Phishing-Detection) |
+| 4 | - Tích hợp kiểm tra độ tin cậy của file bằng VirusTotal và MalwareBazaar <br> - Kiểm tra cơ chế hoạt động tùy chọn của ClamAV khi clamscan khả dụng <br> - Xử lý các dịch vụ không khả dụng mà không xem chúng là kết quả an toàn <br> - Kiểm thử bằng các file mẫu vô hại và phản hồi mô phỏng | 18/11/2026 | 18/11/2026 | [Detection modules](https://github.com/thgdoge/AWS-Phishing-Detection) <br> Shared modules |
+| 5 | - Phát triển các quy tắc tính điểm tập trung trong common/scoring.py <br> - Áp dụng cơ chế trừ điểm, loại bỏ dấu hiệu trùng lặp và giới hạn điểm theo nhóm <br> - Phân loại điểm số thành SAFE, SUSPICIOUS hoặc DANGEROUS <br> - Tạo nội dung giải thích và mức độ tin cậy | 19/11/2026 | 19/11/2026 | [Shared modules](https://github.com/thgdoge/AWS-Phishing-Detection) |
+| 6 | - Tích hợp FastDetectWorker và FileDetectWorker với Scoring Pipeline <br> - Cập nhật kết quả Job vào DynamoDB <br> - Kiểm tra điều kiện lưu Cache và cơ chế lưu Audit Logs tùy chọn trên S3 <br> - Kiểm thử các trạng thái lỗi và kết quả có độ tin cậy thấp | 20/11/2026 | 20/11/2026 | [Backend source](https://github.com/thgdoge/AWS-Phishing-Detection) <br> Unit tests |
 
-### Kết quả đạt được tuần 10:
+### Kết quả đạt được trong tuần 10:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Chuẩn bị cơ chế phân tích file dựa trên Metadata, chữ ký và dữ liệu độ tin cậy, bao gồm:
+  * Giá trị Hash SHA-256 và MD5
+  * Phần mở rộng file và Magic Bytes
+  * Tên file gây hiểu nhầm và phần mở rộng kép
+  * Dấu hiệu Office Macro
+  * Nội dung PDF có khả năng thực thi
+  * Phân tích Entropy
+  * Findings dựa trên mẫu Byte bằng YARA-lite
+  * Kiểm tra độ tin cậy bằng VirusTotal và MalwareBazaar
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+* Xây dựng cơ chế Trust Score tập trung và nội dung giải thích kết quả, bao gồm:
+  * Tính điểm rủi ro dựa trên luật
+  * Cơ chế trừ điểm rủi ro
+  * Phân loại SAFE
+  * Phân loại SUSPICIOUS
+  * Phân loại DANGEROUS
+  * Giải thích mức độ rủi ro
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+* Kiểm tra cơ chế đánh giá độ tin cậy và ngăn ngừa việc trừ điểm trùng lặp, bao gồm:
+  * Mức độ tin cậy
+  * Loại bỏ dấu hiệu trùng lặp
+  * Giới hạn điểm theo nhóm
+  * Dịch vụ bên ngoài không khả dụng
+  * Kết quả phát hiện có độ tin cậy thấp
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Tích hợp luồng xử lý Worker với cơ chế lưu trữ kết quả và Cache, bao gồm:
+  * FastDetectWorker
+  * FileDetectWorker
+  * Scoring Pipeline tập trung
+  * Lưu trữ kết quả trên DynamoDB
+  * Điều kiện lưu Cache
+  * Audit Logs tùy chọn trên S3
+  * Xử lý trạng thái lỗi

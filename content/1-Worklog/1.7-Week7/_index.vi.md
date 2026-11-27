@@ -1,59 +1,52 @@
 ---
-title: "Worklog Tuần 7"
-date: 2024-01-01
-weight: 1
+title: "Nhật ký công việc tuần 7"
+date: 2026-10-26
+weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 7:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Xác định yêu cầu phát hiện Phishing và phạm vi dự án.
+* Nghiên cứu các mối đe dọa từ URL, email và tệp đính kèm.
+* Thiết kế kiến trúc AWS Serverless hướng sự kiện (Event-driven).
+* Xác định chức năng của các dịch vụ, đặc tả API và quy trình phát triển nhóm.
+* Lập kế hoạch về bảo mật, chi phí và kiểm thử.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Các công việc cần thực hiện trong tuần:
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
+| --- | --- | --- | --- | --- |
+| 2 | - Xem xét bài toán của dự án và đối tượng người dùng mục tiêu <br> - Nghiên cứu các dấu hiệu Phishing trong URL, email và tệp đính kèm <br> - Xác định ba hình thức quét được hỗ trợ <br> - Thảo luận phạm vi dự án và kết quả mong đợi | 26/10/2026 | 26/10/2026 | [Project README](https://github.com/thgdoge/AWS-Phishing-Detection) |
+| 3 | - So sánh phương pháp phát hiện dựa trên luật và Threat Intelligence bên ngoài <br> - Xác định các nguồn dữ liệu kiểm tra độ tin cậy: <br>&emsp; + VirusTotal <br>&emsp; + Google Safe Browsing <br>&emsp; + URLhaus <br>&emsp; + MalwareBazaar <br> - Xác định Trust Score và các mức độ rủi ro <br> - Xem xét giới hạn API và kết quả kiểm tra không đầy đủ | 27/10/2026 | 27/10/2026 | [Project README](https://github.com/thgdoge/AWS-Phishing-Detection) |
+| 4 | - Thiết kế luồng xử lý bất đồng bộ <br>&emsp; + Amazon API Gateway và AWS Lambda <br>&emsp; + Amazon SQS Fast Queue và File Queue <br>&emsp; + Amazon DynamoDB và Amazon S3 <br> - Xây dựng luồng gửi yêu cầu, xử lý và truy xuất kết quả | 28/10/2026 | 28/10/2026 | [Project README](https://github.com/thgdoge/AWS-Phishing-Detection) |
+| 5 | - Xác định đặc tả API <br>&emsp; + POST /scan <br>&emsp; + GET /scan/{job_id} <br> - Lập kế hoạch quản lý Job ID và chuyển đổi trạng thái <br> - Thiết kế mô hình lưu trữ Scan Jobs và Cache | 29/10/2026 | 29/10/2026 | [Project README](https://github.com/thgdoge/AWS-Phishing-Detection) |
+| 6 | - Tổ chức thư mục dự án và phân chia trách nhiệm phát triển <br> - Xem xét quy trình cộng tác bằng Git và cấu trúc mã nguồn <br> - Lập kế hoạch phân quyền tối thiểu và quản lý Secrets <br> - Chuẩn bị các mốc triển khai và kịch bản kiểm thử | 30/10/2026 | 30/10/2026 | [Project README](https://github.com/thgdoge/AWS-Phishing-Detection) <br> Backend source |
 
-### Kết quả đạt được tuần 7:
+### Kết quả đạt được trong tuần 7:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Xác định phạm vi dự án và ba chế độ quét:
+  * Quét URL
+  * Quét email
+  * Quét file và tệp đính kèm
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+* Xây dựng kiến trúc AWS Serverless hướng sự kiện, kết nối các thành phần API, Compute, Queue và Storage, bao gồm:
+  * Amazon API Gateway
+  * AWS Lambda
+  * Amazon SQS
+  * Amazon DynamoDB
+  * Amazon S3
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+* Xác định các thao tác API, trạng thái Job và yêu cầu về Trust Score, bao gồm:
+  * Gửi yêu cầu quét bất đồng bộ
+  * Truy xuất trạng thái Job
+  * Phân loại mức độ rủi ro
+  * Lưu Cache kết quả quét
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Xác định các yêu cầu về bảo mật, chi phí và kiểm thử trong quá trình triển khai, bao gồm:
+  * Phân quyền IAM theo nguyên tắc đặc quyền tối thiểu
+  * Quản lý Secrets an toàn
+  * Giới hạn API bên ngoài
+  * Tối ưu chi phí
+  * Các kịch bản kiểm thử chức năng
