@@ -1,115 +1,230 @@
 ---
 title: "Proposal"
-date: 2024-01-01
+date: 2026-09-14
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-In this section, you need to summarize the contents of the workshop that you **plan** to conduct.
-
-# IoT Weather Platform for Lab Research
-## A Unified AWS Serverless Solution for Real-Time Weather Monitoring
+# AWS Phishing Detection Engine – Trust Check
+## An Explainable Serverless Solution for Phishing Threat Detection
 
 ### 1. Executive Summary
-The IoT Weather Platform is designed for the ITea Lab team in Ho Chi Minh City to enhance weather data collection and analysis. It supports up to 5 weather stations, with potential scalability to 10-15, utilizing Raspberry Pi edge devices with ESP32 sensors to transmit data via MQTT. The platform leverages AWS Serverless services to deliver real-time monitoring, predictive analytics, and cost efficiency, with access restricted to 5 lab members via Amazon Cognito.
+
+Trust Check is a cloud-based cybersecurity platform designed to assist users in identifying potential phishing threats through automated URL, email and file analysis.
+
+The system combines heuristic detection, static content analysis and external threat intelligence to generate a Trust Score ranging from 0 to 100, accompanied by risk classifications and explanations.
+
+Built on an event-driven AWS serverless architecture, Trust Check integrates Amazon API Gateway, AWS Lambda, Amazon SQS, Amazon DynamoDB and Amazon S3 to support asynchronous scanning, efficient resource utilization and scalable threat detection.
 
 ### 2. Problem Statement
-### What’s the Problem?
-Current weather stations require manual data collection, becoming unmanageable with multiple units. There is no centralized system for real-time data or analytics, and third-party platforms are costly and overly complex.
 
-### The Solution
-The platform uses AWS IoT Core to ingest MQTT data, AWS Lambda and API Gateway for processing, Amazon S3 for storage (including a data lake), and AWS Glue Crawlers and ETL jobs to extract, transform, and load data from the S3 data lake to another S3 bucket for analysis. AWS Amplify with Next.js provides the web interface, and Amazon Cognito ensures secure access. Similar to Thingsboard and CoreIoT, users can register new devices and manage connections, though this platform operates on a smaller scale and is designed for private use. Key features include real-time dashboards, trend analysis, and low operational costs.
+#### What's the Problem?
 
-### Benefits and Return on Investment
-The solution establishes a foundational resource for lab members to develop a larger IoT platform, serving as a study resource, and provides a data foundation for AI enthusiasts for model training or analysis. It reduces manual reporting for each station via a centralized platform, simplifying management and maintenance, and improves data reliability. Monthly costs are $0.66 USD per the AWS Pricing Calculator, with a 12-month total of $7.92 USD. All IoT equipment costs are covered by the existing weather station setup, eliminating additional development expenses. The break-even period of 6-12 months is achieved through significant time savings from reduced manual work.
+Phishing attacks continue to evolve through fraudulent websites, deceptive emails and malicious attachments. Users with limited cybersecurity knowledge may struggle to recognize suspicious content and understand potential security risks.
+
+Existing detection tools may rely heavily on reputation databases, provide limited explanations or support only a particular type of content.
+
+#### The Solution
+
+Trust Check provides a centralized web-based platform that supports three scanning modes:
+
+- **URL Detection:** Analyzes suspicious URL structures, domain characteristics and reputation information.
+- **Email Detection:** Examines email headers, message content, embedded links and attachment-related indicators.
+- **File Detection:** Performs static analysis of uploaded files, including file signatures, metadata and reputation checks.
+
+The collected indicators are evaluated through a centralized Scoring Engine to provide an explainable security assessment.
+
+| Trust Score | Classification | Description |
+| --- | --- | --- |
+| 80–100 | SAFE | No significant threats identified by the available detection methods. |
+| 50–79 | SUSPICIOUS | Potential threats detected; further verification is recommended. |
+| 0–49 | DANGEROUS | Significant threat indicators detected; interaction should be avoided. |
+
+The Trust Score represents an assessment based on available evidence rather than an absolute guarantee of safety.
+
+#### Benefits and Return on Investment
+
+- Simplifies phishing threat assessment for non-technical users.
+- Combines multiple detection techniques within a single platform.
+- Provides understandable explanations for security classifications.
+- Reduces infrastructure management through AWS managed services.
+- Minimizes repeated scanning and external API requests through caching.
+- Establishes a reusable foundation for future cloud security projects.
+
+The expected value comes primarily from reduced manual analysis, efficient resource utilization and improved security awareness. A financial break-even period has not been established.
 
 ### 3. Solution Architecture
-The platform employs a serverless AWS architecture to manage data from 5 Raspberry Pi-based stations, scalable to 15. Data is ingested via AWS IoT Core, stored in an S3 data lake, and processed by AWS Glue Crawlers and ETL jobs to transform and load it into another S3 bucket for analysis. Lambda and API Gateway handle additional processing, while Amplify with Next.js hosts the dashboard, secured by Cognito. The architecture is detailed below:
 
-![IoT Weather Station Architecture](/images/2-Proposal/edge_architecture.jpeg)
+Trust Check adopts an event-driven serverless architecture that separates request management, threat detection and data storage.
 
-![IoT Weather Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
+URL and email scanning tasks are processed through a fast queue, while file scanning tasks are handled through a dedicated file queue. This separation allows different workloads to be processed independently.
 
-### AWS Services Used
-- **AWS IoT Core**: Ingests MQTT data from 5 stations, scalable to 15.
-- **AWS Lambda**: Processes data and triggers Glue jobs (two functions).
-- **Amazon API Gateway**: Facilitates web app communication.
-- **Amazon S3**: Stores raw data in a data lake and processed outputs (two buckets).
-- **AWS Glue**: Crawlers catalog data, and ETL jobs transform and load it.
-- **AWS Amplify**: Hosts the Next.js web interface.
-- **Amazon Cognito**: Secures access for lab users.
+![AWS Phishing Detection Engine Architecture](/images/2-Proposal/trust_check_architecture.png)
+*Figure 2.1. High-Level Architecture of the AWS Phishing Detection Engine.*
 
-### Component Design
-- **Edge Devices**: Raspberry Pi collects and filters sensor data, sending it to IoT Core.
-- **Data Ingestion**: AWS IoT Core receives MQTT messages from the edge devices.
-- **Data Storage**: Raw data is stored in an S3 data lake; processed data is stored in another S3 bucket.
-- **Data Processing**: AWS Glue Crawlers catalog the data, and ETL jobs transform it for analysis.
-- **Web Interface**: AWS Amplify hosts a Next.js app for real-time dashboards and analytics.
-- **User Management**: Amazon Cognito manages user access, allowing up to 5 active accounts.
+#### AWS Services Used
+
+- **Amazon API Gateway:** Receives scan requests and provides job status APIs.
+- **AWS Lambda:** Handles request validation, job creation, detection processing and result retrieval.
+- **Amazon SQS:** Supports asynchronous task distribution through separate scanning queues and a Dead-Letter Queue.
+- **Amazon DynamoDB:** Stores scanning jobs, detection results and eligible cached results.
+- **Amazon S3:** Supports file uploads through presigned URLs and optional audit log storage.
+- **AWS IAM:** Controls service permissions using the principle of least privilege.
+- **Amazon CloudWatch:** Supports application logging and operational monitoring.
+- **AWS Systems Manager Parameter Store:** Supports optional secure storage of external API keys.
+
+#### Component Design
+
+- **Frontend:** A web interface developed using HTML, CSS and JavaScript for submitting suspicious content and viewing results.
+- **Request Management:** API Gateway and Lambda validate requests, initialize scanning jobs and retrieve job status.
+- **Asynchronous Processing:** Amazon SQS distributes tasks to the appropriate detection workers.
+- **Detection Engine:** Specialized modules analyze URLs, emails and files using heuristic and static analysis techniques.
+- **Threat Intelligence:** Integrates available external services, including VirusTotal, Google Safe Browsing, URLhaus and MalwareBazaar.
+- **Scoring Engine:** Evaluates detection indicators and generates Trust Scores, confidence levels and explanations.
+- **Data Management:** DynamoDB stores job information and cached results, while S3 manages uploaded files.
+
+#### System Workflow
+
+1. Users submit a URL, email or file through the web interface.
+2. API Gateway forwards the request to the ingestion Lambda function.
+3. The system validates the input and checks for eligible cached results.
+4. If a new scan is required, a scanning job is created in DynamoDB.
+5. Amazon SQS routes the task to the appropriate detection worker.
+6. The worker analyzes the submitted content and retrieves available threat intelligence.
+7. The Scoring Engine generates a Trust Score and risk classification.
+8. Results are stored in DynamoDB.
+9. The frontend retrieves and displays the completed security assessment.
+
+For file scanning, Amazon S3 presigned URLs support direct uploads without exposing AWS credentials to users.
 
 ### 4. Technical Implementation
-**Implementation Phases**
-This project has two parts—setting up weather edge stations and building the weather platform—each following 4 phases:
-- Build Theory and Draw Architecture: Research Raspberry Pi setup with ESP32 sensors and design the AWS serverless architecture (1 month pre-internship)
-- Calculate Price and Check Practicality: Use AWS Pricing Calculator to estimate costs and adjust if needed (Month 1).
-- Fix Architecture for Cost or Solution Fit: Tweak the design (e.g., optimize Lambda with Next.js) to stay cost-effective and usable (Month 2).
-- Develop, Test, and Deploy: Code the Raspberry Pi setup, AWS services with CDK/SDK, and Next.js app, then test and release to production (Months 2-3).
 
-**Technical Requirements**
-- Weather Edge Station: Sensors (temperature, humidity, rainfall, wind speed), a microcontroller (ESP32), and a Raspberry Pi as the edge device. Raspberry Pi runs Raspbian, handles Docker for filtering, and sends 1 MB/day per station via MQTT over Wi-Fi.
-- Weather Platform: Practical knowledge of AWS Amplify (hosting Next.js), Lambda (minimal use due to Next.js), AWS Glue (ETL), S3 (two buckets), IoT Core (gateway and rules), and Cognito (5 users). Use AWS CDK/SDK to code interactions (e.g., IoT Core rules to S3). Next.js reduces Lambda workload for the fullstack web app.
+#### Implementation Phases
+
+- **Phase 1 – AWS Learning and Preparation:** Study AWS fundamentals, networking, security and serverless services.
+- **Phase 2 – Research and Architecture Design:** Define project requirements, scanning modes, system architecture and API contracts.
+- **Phase 3 – Backend Development:** Configure AWS resources and implement asynchronous processing, job management and caching.
+- **Phase 4 – Detection Engine Development:** Develop URL, email and file detection modules and integrate external threat intelligence.
+- **Phase 5 – System Integration:** Implement the frontend and integrate detection workers with backend APIs.
+- **Phase 6 – Testing and Documentation:** Evaluate system functionality, review limitations and prepare final project materials.
+
+#### Technical Requirements
+
+| Category | Technologies |
+| --- | --- |
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Python 3.12, AWS Lambda |
+| API Management | Amazon API Gateway |
+| Message Queuing | Amazon SQS |
+| Database and Caching | Amazon DynamoDB |
+| File Storage | Amazon S3 |
+| Security and Permissions | AWS IAM |
+| Monitoring | Amazon CloudWatch |
+| Credential Management | AWS Systems Manager Parameter Store |
+| Threat Intelligence | VirusTotal, Google Safe Browsing, URLhaus, MalwareBazaar |
+| AWS SDK | Boto3 |
+| Testing | Python unittest |
+| Development Tools | Visual Studio Code |
+| Version Control | Git and GitHub |
+
+#### Project Repository
+
+[Trust Check – AWS Phishing Detection Engine](https://github.com/thgdoge/AWS-Phishing-Detection)
 
 ### 5. Timeline & Milestones
-**Project Timeline**
-- Pre-Internship (Month 0): 1 month for planning and old station review.
-- Internship (Months 1-3): 3 months.
-    - Month 1: Study AWS and upgrade hardware.
-    - Month 2: Design and adjust architecture.
-    - Month 3: Implement, test, and launch.
-- Post-Launch: Up to 1 year for research.
+
+The project is conducted within the First Cloud AI Journey Workforce Bootcamp 2026, from September 14 to December 14, 2026.
+
+| Period | Main Activities | Expected Milestones |
+| --- | --- | --- |
+| Week 1–2 (14/09–25/09) | AWS fundamentals, IAM, VPC, compute, storage and databases | AWS foundational knowledge |
+| Week 3–4 (28/09–09/10) | Networking, migration, monitoring and Infrastructure as Code | Cloud architecture knowledge |
+| Week 5–6 (12/10–23/10) | Cost management, cloud security and messaging services | Technical preparation |
+| Week 7 (26/10–30/10) | Project research, requirements and architecture design | Project architecture and scope |
+| Week 8 (02/11–06/11) | Serverless backend development | Core backend workflow |
+| Week 9 (09/11–13/11) | URL and email detection development | URL and email detection modules |
+| Week 10 (16/11–20/11) | File detection and Trust Score development | File detection and Scoring Engine |
+| Week 11 (23/11–27/11) | Frontend development and system integration | Integrated web application |
+| Week 12 (30/11–04/12) | Testing, evaluation and documentation | Final project materials |
+| 07/12–14/12 | Final review and submission preparation | Project handover |
 
 ### 6. Budget Estimation
-You can find the budget estimation on the [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01).  
-Or you can download the [Budget Estimation File](../attachments/budget_estimation.pdf).
 
-### Infrastructure Costs
-- AWS Services:
-    - AWS Lambda: $0.00/month (1,000 requests, 512 MB storage).
-    - S3 Standard: $0.15/month (6 GB, 2,100 requests, 1 GB scanned).
-    - Data Transfer: $0.02/month (1 GB inbound, 1 GB outbound).
-    - AWS Amplify: $0.35/month (256 MB, 500 ms requests).
-    - Amazon API Gateway: $0.01/month (2,000 requests).
-    - AWS Glue ETL Jobs: $0.02/month (2 DPUs).
-    - AWS Glue Crawlers: $0.07/month (1 crawler).
-    - MQTT (IoT Core): $0.08/month (5 devices, 45,000 messages).
+Trust Check uses AWS managed services with consumption-based pricing to minimize infrastructure and maintenance costs.
 
-Total: $0.7/month, $8.40/12 months
+The preliminary budget estimation is approximately **$7.68 USD per month**, based on a hypothetical workload of 10,000 scanning requests per month in the Asia Pacific (Singapore) Region.
 
-- Hardware: $265 one-time (Raspberry Pi 5 and sensors).
+#### Infrastructure Costs
+
+The main cost components include:
+
+- AWS Lambda function invocations and execution duration.
+- Amazon API Gateway requests.
+- Amazon SQS message processing.
+- Amazon DynamoDB capacity and storage.
+- Amazon S3 storage and object requests.
+- Amazon CloudWatch logging and monitoring.
+- External threat intelligence services, where applicable.
+
+| Budget Category | Estimated Cost |
+| --- | --- |
+| Monthly AWS infrastructure | $7.68 |
+| Three-month operation | $23.04 |
+| Annual operation | $92.16 |
+
+These figures are preliminary estimates before applicable AWS Free Tier allowances and promotional credits. Actual charges depend on resource configuration and service usage.
+
+#### Cost Optimization Strategies
+
+- Use serverless services instead of continuously running servers.
+- Apply DynamoDB caching to reduce repeated scans.
+- Separate fast and file processing workloads.
+- Configure appropriate Lambda memory and timeout settings.
+- Apply lifecycle policies to uploaded files.
+- Monitor resource usage and configure AWS Budget alerts.
+
+[AWS Pricing Calculator](https://calculator.aws/)
 
 ### 7. Risk Assessment
-#### Risk Matrix
-- Network Outages: Medium impact, medium probability.
-- Sensor Failures: High impact, low probability.
-- Cost Overruns: Medium impact, low probability.
 
-#### Mitigation Strategies
-- Network: Local storage on Raspberry Pi with Docker.
-- Sensors: Regular checks and spares.
-- Cost: AWS budget alerts and optimization.
+#### Risk Matrix
+
+| Risk | Potential Impact | Mitigation Strategy |
+| --- | --- | --- |
+| External API failures | Incomplete threat intelligence | Handle failures and communicate analysis limitations |
+| API rate limits | Reduced scanning capacity | Apply caching and request optimization |
+| False positives and false negatives | Incorrect security classification | Evaluate detection rules and test different scenarios |
+| Failed or duplicate scanning jobs | Unreliable processing | Configure SQS retries, visibility timeouts and DLQ policies |
+| Unauthorized file access | Exposure of uploaded files | Apply IAM permissions and temporary presigned URLs |
+| Cost overruns | Increased operational expenses | Monitor AWS usage and optimize resource allocation |
+| Incomplete scan results | Unreliable security assessment | Track job status and distinguish failed scans from completed results |
 
 #### Contingency Plans
-- Revert to manual methods if AWS fails.
-- Use CloudFormation for cost-related rollbacks.
+
+- Continue local heuristic analysis when external threat intelligence services are unavailable.
+- Use the Dead-Letter Queue to manage failed processing tasks.
+- Review application logs to identify operational issues.
+- Apply budget alerts and adjust resource configurations when necessary.
+- Communicate incomplete analysis and avoid presenting unavailable security evidence as a safe result.
 
 ### 8. Expected Outcomes
-#### Technical Improvements: 
-Real-time data and analytics replace manual processes.  
-Scalable to 10-15 stations.
+
+#### Technical Improvements
+
+- A functional web-based platform supporting URL, email and file scanning.
+- Integration of heuristic detection and external threat intelligence.
+- An explainable Trust Score with three security classifications.
+- An asynchronous AWS serverless architecture.
+- Efficient scanning through caching and workload separation.
+- Secure file upload and job management mechanisms.
+- Technical documentation and deployment instructions.
+
 #### Long-term Value
-1-year data foundation for AI research.  
-Reusable for future projects.
+
+- Establish a reusable foundation for future cloud security solutions.
+- Improve cybersecurity awareness through understandable threat assessments.
+- Provide opportunities for further research into phishing detection and automated threat analysis.
+- Strengthen practical knowledge of AWS architecture, cloud security and serverless application development.
+
+Overall, Trust Check demonstrates how AWS cloud technologies can be applied to develop an accessible, explainable and resource-efficient phishing detection platform.
