@@ -1,47 +1,69 @@
 ---
-title: "Sharing and Feedback"
-date: 2024-01-01
+title: "Feedback"
+date: 2026-09-14
 weight: 7
 chapter: false
 pre: " <b> 7. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
+Throughout the 12-week internship at the First Cloud AI Journey (FCAJ) Workforce Bootcamp, I gained valuable knowledge, practical experience, and opportunities for professional development.
 
-> Here, you can freely share your personal opinions about your experience participating in the First Cloud AI Journey program. This will help the FCAJ team improve any shortcomings based on the following aspects:
+The program helped me connect my academic background in Information Security with real-world cloud technologies.
 
 ### Overall Evaluation
 
-**1. Working Environment**  
-The working environment is very friendly and open. FCAJ members are always willing to help whenever I encounter difficulties, even outside working hours. The workspace is tidy and comfortable, helping me focus better. However, I think it would be nice to have more social gatherings or team bonding activities to strengthen relationships.
+#### 1. Working Environment
 
-**2. Support from Mentor / Team Admin**  
-The mentor provides very detailed guidance, explains clearly when I don’t understand, and always encourages me to ask questions. The admin team supports administrative tasks, provides necessary documents, and creates favorable conditions for me to work effectively. I especially appreciate that the mentor allows me to try and solve problems myself instead of just giving the answer.
+The learning environment was friendly, supportive, and collaborative. It encouraged me to actively explore new technologies and exchange knowledge with other interns.
 
-**3. Relevance of Work to Academic Major**  
-The tasks I was assigned align well with the knowledge I learned at university, while also introducing me to new areas I had never encountered before. This allowed me to both strengthen my foundational knowledge and gain practical skills.
+#### 2. Support from Mentor / Team Admin
 
-**4. Learning & Skill Development Opportunities**  
-During the internship, I learned many new skills such as using project management tools, teamwork skills, and professional communication in a corporate environment. The mentor also shared valuable real-world experiences that helped me better plan my career path.
+The guidance and learning resources provided by the FCAJ team helped me approach AWS services more effectively and develop independent problem-solving skills.
 
-**5. Company Culture & Team Spirit**  
-The company culture is very positive: everyone respects each other, works seriously but still keeps things enjoyable. When there are urgent projects, everyone works together and supports one another regardless of their position. This made me feel like a real part of the team, even as an intern.
+#### 3. Relevance of Work to Academic Major
 
-**6. Internship Policies / Benefits**  
-The company provides an internship allowance and offers flexible working hours when needed. In addition, having the opportunity to join internal training sessions is a big plus.
+The internship was highly relevant to my Information Security major, particularly in cloud security, threat detection, and secure system architecture.
 
----
+#### 4. Learning & Skill Development Opportunities
+
+Through hands-on labs, technical blogs, community events, and the Trust Check project, I improved my technical knowledge, teamwork, research, and problem-solving skills.
+
+#### 5. Company Culture & Team Spirit
+
+The program promoted collaboration, continuous learning, and knowledge sharing. Working with my teammates allowed me to learn from different perspectives and improve my communication skills.
+
+#### 6. Internship Policies / Benefits
+
+The program provided valuable learning resources, AWS hands-on practice, and opportunities to participate in community events, supporting both my academic and professional development.
 
 ### Additional Questions
-- What did you find **most satisfying** during your internship?  
-- What do you think the company **should improve** for future interns?  
-- If recommending to a friend, would you **suggest they intern here**? Why or why not?  
 
----
+**1. What did you find most satisfying during your internship?**
+
+The most rewarding experience was applying AWS knowledge to develop **Trust Check – AWS Phishing Detection Engine** and participating in events with experienced AWS professionals.
+
+**2. What do you think the program should improve for future interns?**
+
+I would appreciate more interactive technical sessions, practical troubleshooting workshops, and regular feedback on project progress.
+
+**3. If recommending to a friend, would you suggest they intern here? Why or why not?**
+
+Yes. I would recommend FCAJ to students interested in Cloud Computing, Artificial Intelligence, and Cybersecurity because it provides practical learning opportunities and access to an active technology community.
 
 ### Suggestions & Expectations
-- Do you have any suggestions to improve the internship experience?  
-- Would you like to continue this program in the future?  
-- Any other comments (free sharing):
+
+**1. Do you have any suggestions to improve the internship experience?**
+
+* Organize more hands-on workshops focused on real-world cloud security scenarios.
+* Provide additional mentoring sessions during project development.
+* Increase networking and knowledge-sharing opportunities among interns.
+
+**2. Would you like to continue this program in the future?**
+
+Yes. I would like to continue participating in FCAJ activities and further develop my expertise in AWS Cloud Security.
+
+**3. Any other comments:**
+
+I sincerely appreciate the FCAJ team for providing this meaningful learning opportunity. The internship has strengthened my technical foundation, broadened my career perspective, and motivated me to continue pursuing Cloud Computing and Cybersecurity.
+
+**Thank you, First Cloud AI Journey, for being an important part of my professional development journey.**
