@@ -1,44 +1,33 @@
 ---
 title: "Events Participated"
-date: 2024-01-01
+date: 2026-09-14
 weight: 4
 chapter: false
 pre: " <b> 4. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** for your report, including this warning.
-{{% /notice %}}
+During my internship at First Cloud AI Journey, I participated in two events that provided valuable technical knowledge, practical insights and networking opportunities.
 
-> In this section, you should list and describe in detail the events you have participated in during your internship or work experience.  
-> 
-> Each event should be presented in the format Event 1, Event 2, Event 3…, along with the following details:
-> * Event name
-> * Date and time
-> * Location (if applicable)
-> * Your role in the event (attendee, event support, speaker, etc.)
-> * A brief description of the event’s content and main activities
-> * Outcomes or value gained (lessons learned, new skills, contribution to the team/project)
-> * This listing helps demonstrate your actual participation as well as the soft skills and experience you have gained from each event.
+These events helped me strengthen my understanding of Cloud Computing and Artificial Intelligence while connecting with AWS community members and industry professionals.
 
-During my internship, I participated in two events. Each one was a memorable experience that provided new, interesting, and useful knowledge, along with gifts and wonderful moments.
+### [Event 1](4.1-event1/)
 
-### [Event 1](4.1-Event1/)  
-&emsp;**Event Name:** GenAI-powered App-DB Modernization workshop  
+**Event Name:** Fireside Chat with Dr. Werner Vogels – Navigating the Future of Cloud & AI in Vietnam
 
-&emsp;**Date & Time:** 09:00, August 13, 2025  
+**Date & Time:** To be confirmed
 
-&emsp;**Location:** 26th Floor, Bitexco Tower, 02 Hai Trieu Street, Saigon Ward, Ho Chi Minh City  
+**Location:** Bitexco Financial Tower, Ho Chi Minh City
 
-&emsp;**Role:** Attendee  
+**Role:** Participant
 
 ---
 
-### [Event 2](4.2-Event2/)  
-&emsp;**Event Name:** GenAI-powered App-DB Modernization workshop  
+### [Event 2](4.2-event2/)
 
-&emsp;**Date & Time:** 09:00, August 13, 2025  
+**Event Name:** AWS First Cloud AI Journey Community Day
 
-&emsp;**Location:** 26th Floor, Bitexco Tower, 02 Hai Trieu Street, Saigon Ward, Ho Chi Minh City  
+**Date & Time:** Morning, October 31, 2026
 
-&emsp;**Role:** Attendee  
+**Location:** 26th Floor, Bitexco Financial Tower, Ho Chi Minh City
+
+**Role:** Participant
