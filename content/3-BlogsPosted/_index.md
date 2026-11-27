@@ -1,22 +1,29 @@
 ---
 title: "Blogs Posted"
-date: 2024-01-01
+date: 2026-09-14
 weight: 3
 chapter: false
 pre: " <b> 3. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
+During the First Cloud AI Journey Workforce Bootcamp, I researched and prepared three technical blog posts focusing on AWS security services, vulnerability management, DevSecOps, and the application of artificial intelligence in cybersecurity.
 
-This section will list and introduce the blogs you have posted to [AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj). For example:
+These articles aim to share technical knowledge and practical security insights with the AWS Study Group community.
 
-###  [Blog 1 - SESSION POLICIES IN AMAZON EKS POD IDENTITY](3.1-Blog1/)
-This blog introduces the newly added session policies feature in Amazon EKS Pod Identity, which allows you to narrow IAM permissions flexibly and precisely for each pod without needing to create multiple separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+### [Blog 1 - AWS CONTINUUM: INTEGRATING PENETRATION TESTING INTO CI/CD PIPELINES](3.1-blog1/)
 
-###  [Blog 2 - ...](3.2-Blog2/)
-This blog introduces the newly added session policies feature in Amazon EKS Pod Identity, which allows you to narrow IAM permissions flexibly and precisely for each pod without needing to create multiple separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+This blog introduces AWS Continuum for Penetration Testing and its approach to integrating automated penetration testing into CI/CD pipelines. It explores scoped penetration testing, automated security gates, and OIDC-based authentication.
 
-###  [Blog 3 - ...](3.3-Blog3/)
-This blog introduces the newly added session policies feature in Amazon EKS Pod Identity, which allows you to narrow IAM permissions flexibly and precisely for each pod without needing to create multiple separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+The article highlights how continuous security validation can help organizations identify exploitable vulnerabilities while maintaining development and deployment efficiency.
+
+### [Blog 2 - UNDERSTANDING PHP2SHELL: EARLY THREAT DETECTION AND MITIGATION WITH AWS WAF](3.2-blog2/)
+
+This blog explores the PHP2Shell vulnerabilities, Amazon Threat Intelligence's early detection of exploitation attempts through MadPot, and mitigation strategies using AWS WAF.
+
+It emphasizes timely security patching, proactive threat monitoring, and defense-in-depth strategies to protect web applications against critical vulnerabilities.
+
+### [Blog 3 - WHEN AI BECOMES A CYBERSECURITY INVESTIGATOR: EXPLORING AMAZON GUARDDUTY INVESTIGATION AGENT](3.3-blog3/)
+
+This blog introduces Amazon GuardDuty Investigation Agent, an AI-powered capability designed to assist cybersecurity investigations.
+
+It explains how the agent collects and correlates security findings, evaluates threats, identifies affected resources, and recommends remediation actions. The article also highlights the distinction between risk level and confidence, as well as the importance of human oversight in AI-assisted security operations.

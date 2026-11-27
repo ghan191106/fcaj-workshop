@@ -1,31 +1,44 @@
 ---
-title: "Blog 2"
-date: 2024-01-01
+title: "Blog 1"
+date: 2026-09-14
 weight: 1
 chapter: false
-pre: " <b> 3.2. </b> "
+pre: " <b> 3.1. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# SESSION POLICIES IN AMAZON EKS POD IDENTITY
+# TÌM HIỂU AWS CONTINUUM: ĐƯA PENTEST VÀO TỪNG LẦN TRIỂN KHAI CI/CD
 
-Amazon EKS Pod Identity has recently added the session policies feature, allowing you to narrow IAM permissions flexibly and precisely for each pod without needing to create many separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+Kiểm thử xâm nhập (Penetration Testing) truyền thống thường được thực hiện định kỳ, có thể tạo ra những khoảng trống bảo mật giữa các lần phát hành phần mềm.
 
-Key points to know:
+AWS Continuum for Penetration Testing giới thiệu phương pháp tự động hóa quá trình kiểm thử bảo mật bằng cách tích hợp trực tiếp vào quy trình CI/CD.
 
-* A session policy is an inline IAM policy specified when creating or updating a Pod Identity association.
-* Effective permissions = intersection between the IAM role permissions and the session policy → the session policy can only narrow permissions, not expand them.
-* Helps avoid over-permissioning when reusing a single IAM role for multiple workloads with different needs.
-* Supports both same-account and cross-account (via IAM role chaining).
-* Significantly reduces the number of IAM roles that need to be managed, helping avoid hitting IAM quota limits in large clusters.
-* Easily configured through the AWS Management Console, AWS CLI, or AWS SDK when creating an association between a Kubernetes ServiceAccount and an IAM role.
+### Những điểm nổi bật cần biết
 
-This feature is especially useful when you have many applications running on the same IAM role but need different permission restrictions (for example: one pod only reads a specific S3 bucket, another pod only calls certain APIs).
+* Tự động hóa quá trình kiểm thử xâm nhập bằng các AI Agent.
+* Tích hợp Security Gate vào CI/CD Pipeline nhằm ngăn chặn mã nguồn chứa lỗ hổng được triển khai lên môi trường Production.
+* Áp dụng Scoped Penetration Testing để tập trung kiểm thử những thay đổi giữa Commit hiện tại và Commit đã được phê duyệt trước đó.
+* Phân loại phạm vi kiểm thử thành In Scope, Scoped Out và Scope Conflict.
+* Hỗ trợ xác thực OIDC nhằm tránh lưu trữ AWS Access Keys dài hạn.
+* Hỗ trợ hai chế độ Report-only và Block để từng bước áp dụng các yêu cầu bảo mật.
+* Giúp phân biệt các dấu hiệu tiềm ẩn lỗ hổng với những lỗ hổng đã được xác nhận có khả năng khai thác.
 
-...Image...
+### Kiến thức rút ra
 
-...Link...
+Kiểm thử bảo mật cần được tích hợp xuyên suốt vòng đời phát triển phần mềm thay vì chỉ thực hiện trước những lần phát hành lớn.
 
-...Guide...
+Scoped Penetration Testing giúp cân bằng giữa yêu cầu bảo mật và hiệu quả phát triển phần mềm. Đồng thời, việc sử dụng thông tin xác thực tạm thời và cơ chế kiểm soát truy cập phù hợp giúp nâng cao tính bảo mật của CI/CD Pipeline.
+
+### Hình ảnh minh họa
+
+![Kiến trúc AWS Continuum Pipeline Gate](/images/3-BlogsPosted/blog1.png)
+
+*Hình 1. Kiến trúc AWS Continuum Pipeline Gate.*
+
+### Bài viết đã đăng
+
+<!-- Chèn đường dẫn bài đăng Facebook tại đây -->
+
+### Tài liệu tham khảo
+
+* AWS Security Blog - AWS Continuum for Penetration Testing.
+* AWS Documentation - Performing Penetration Testing.

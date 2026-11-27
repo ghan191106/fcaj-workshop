@@ -1,31 +1,42 @@
 ---
 title: "Blog 1"
-date: 2024-01-01
+date: 2026-09-14
 weight: 1
 chapter: false
 pre: " <b> 3.1. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# SESSION POLICIES IN AMAZON EKS POD IDENTITY
+# AWS CONTINUUM: INTEGRATING PENETRATION TESTING INTO CI/CD PIPELINES
 
-Amazon EKS Pod Identity has recently added the session policies feature, allowing you to narrow IAM permissions flexibly and precisely for each pod without needing to create many separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+Traditional penetration testing is typically performed periodically, leaving potential security gaps between software releases. AWS Continuum for Penetration Testing introduces an automated approach that integrates security validation directly into CI/CD pipelines.
 
-Key points to know:
+### Key Points to Know
 
-* A session policy is an inline IAM policy specified when creating or updating a Pod Identity association.
-* Effective permissions = intersection between the IAM role permissions and the session policy → the session policy can only narrow permissions, not expand them.
-* Helps avoid over-permissioning when reusing a single IAM role for multiple workloads with different needs.
-* Supports both same-account and cross-account (via IAM role chaining).
-* Significantly reduces the number of IAM roles that need to be managed, helping avoid hitting IAM quota limits in large clusters.
-* Easily configured through the AWS Management Console, AWS CLI, or AWS SDK when creating an association between a Kubernetes ServiceAccount and an IAM role.
+* Automates penetration testing using AI-powered agents.
+* Integrates security gates into CI/CD pipelines to prevent vulnerable code from reaching production.
+* Uses scoped penetration testing to focus on changes between the current and previously approved commits.
+* Classifies scope decisions into In Scope, Scoped Out, and Scope Conflict.
+* Supports OIDC authentication to avoid storing long-term AWS access keys.
+* Supports Report-only and Block modes for gradual security enforcement.
+* Helps distinguish potentially vulnerable patterns from validated exploitable findings.
 
-This feature is especially useful when you have many applications running on the same IAM role but need different permission restrictions (for example: one pod only reads a specific S3 bucket, another pod only calls certain APIs).
+### Key Takeaways
 
-...Image...
+Security testing should be integrated throughout the software development lifecycle rather than performed only before major releases.
 
-...Link...
+Scoped penetration testing helps balance security requirements with development efficiency, while temporary credentials and appropriate access controls improve pipeline security.
 
-...Guide...
+### Illustration
+
+![AWS Continuum Pipeline Gate Architecture](/images/3-BlogsPosted/blog1.png)
+
+*Figure 1. AWS Continuum Pipeline Gate Architecture.*
+
+### Published Blog
+
+<!-- Insert Facebook post URL here -->
+
+### References
+
+* AWS Security Blog - AWS Continuum for Penetration Testing.
+* AWS Documentation - Performing Penetration Testing.

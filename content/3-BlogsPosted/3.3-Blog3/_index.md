@@ -1,31 +1,44 @@
 ---
-title: "Blog 3"
-date: 2024-01-01
-weight: 1
+title: "Blog 2"
+date: 2026-09-14
+weight: 2
 chapter: false
-pre: " <b> 3.3. </b> "
+pre: " <b> 3.2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# SESSION POLICIES IN AMAZON EKS POD IDENTITY
+# UNDERSTANDING PHP2SHELL: EARLY THREAT DETECTION AND MITIGATION WITH AWS WAF
 
-Amazon EKS Pod Identity has recently added the session policies feature, allowing you to narrow IAM permissions flexibly and precisely for each pod without needing to create many separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+PHP2Shell refers to two critical Remote Code Execution (RCE) vulnerabilities in PHP associated with multipart/form-data request processing.
 
-Key points to know:
+Amazon Threat Intelligence reported exploitation attempts through its MadPot honeypot infrastructure before the vulnerabilities were publicly disclosed. This highlights the importance of proactive security monitoring, timely patching, and defense-in-depth strategies.
 
-* A session policy is an inline IAM policy specified when creating or updating a Pod Identity association.
-* Effective permissions = intersection between the IAM role permissions and the session policy → the session policy can only narrow permissions, not expand them.
-* Helps avoid over-permissioning when reusing a single IAM role for multiple workloads with different needs.
-* Supports both same-account and cross-account (via IAM role chaining).
-* Significantly reduces the number of IAM roles that need to be managed, helping avoid hitting IAM quota limits in large clusters.
-* Easily configured through the AWS Management Console, AWS CLI, or AWS SDK when creating an association between a Kubernetes ServiceAccount and an IAM role.
+### Key Points to Know
 
-This feature is especially useful when you have many applications running on the same IAM role but need different permission restrictions (for example: one pod only reads a specific S3 bucket, another pod only calls certain APIs).
+* PHP2Shell involves two PHP vulnerabilities: CVE-2026-109618 and CVE-2026-109619.
+* Both vulnerabilities are associated with multipart/form-data request processing.
+* Amazon MadPot observed exploitation attempts before public disclosure.
+* AWS WAF provides mitigation capabilities through managed rules and request filtering.
+* Request body size restrictions and POST rate limiting can help reduce exposure.
+* Security rules should initially be evaluated in Count mode before transitioning to Block mode.
+* AWS WAF provides an additional protection layer but does not replace security patching.
 
-...Image...
+### Key Takeaways
 
-...Link...
+Attackers may begin exploiting vulnerabilities before their public disclosure. Organizations should prioritize critical security updates, continuously monitor emerging threats, and adopt multiple layers of protection.
 
-...Guide...
+AWS WAF can help reduce exposure while remediation is being performed, but upgrading PHP to a patched version remains essential.
+
+### Illustration
+
+![PHP2Shell Vulnerability and AWS WAF Mitigation](/images/3-BlogsPosted/blog2.png)
+
+*Figure 2. PHP2Shell vulnerability and mitigation strategies using AWS WAF.*
+
+### Published Blog
+
+<!-- Insert Facebook post URL here -->
+
+### References
+
+* Amazon Threat Intelligence identifies PHP2Shell exploitation prior to public disclosure in MadPot.
+* Using AWS WAF to apply mitigations for PHP2Shell RCE vulnerabilities.
