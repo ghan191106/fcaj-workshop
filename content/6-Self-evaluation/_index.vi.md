@@ -1,40 +1,44 @@
 ---
-title: "Tự đánh giá"
-date: 2024-01-01
+title: "Đánh giá bản thân"
+date: 2026-09-14
 weight: 6
 chapter: false
 pre: " <b> 6. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+Trong suốt 12 tuần thực tập tại chương trình First Cloud AI Journey (FCAJ) Workforce Bootcamp, tôi đã có cơ hội mở rộng kiến thức chuyên môn và tích lũy kinh nghiệm thực tiễn trong lĩnh vực điện toán đám mây và an toàn thông tin.
 
-Trong suốt thời gian thực tập tại **[Tên công ty/tổ chức]** từ **[ngày bắt đầu]** đến **[ngày kết thúc]**, tôi đã có cơ hội học hỏi, rèn luyện và áp dụng kiến thức đã được trang bị tại trường vào môi trường làm việc thực tế.  
-Tôi đã tham gia **[mô tả ngắn gọn dự án hoặc công việc chính]**, qua đó cải thiện kỹ năng **[liệt kê kỹ năng: lập trình, phân tích, viết báo cáo, giao tiếp…]**.  
+Trong quá trình thực tập, tôi đã thực hiện các bài thực hành AWS, tìm hiểu nhiều dịch vụ đám mây, viết các bài Blog kỹ thuật, duy trì nhật ký công việc hằng tuần và tham gia các sự kiện của cộng đồng AWS. Bên cạnh đó, tôi cũng phối hợp với các thành viên trong nhóm để phát triển dự án **Trust Check – AWS Phishing Detection Engine**, một giải pháp an toàn thông tin trên nền tảng đám mây sử dụng các công nghệ AWS Serverless.
 
-Về tác phong, tôi luôn cố gắng hoàn thành tốt nhiệm vụ, tuân thủ nội quy, và tích cực trao đổi với đồng nghiệp để nâng cao hiệu quả công việc.
+Những trải nghiệm này đã giúp tôi nâng cao năng lực chuyên môn, khả năng tự nghiên cứu, kỹ năng làm việc nhóm và giải quyết vấn đề. Đồng thời, tôi cũng hiểu rõ hơn về kiến trúc đám mây, các phương pháp bảo mật và quy trình làm việc chuyên nghiệp.
 
-Để phản ánh một cách khách quan quá trình thực tập, tôi xin tự đánh giá bản thân dựa trên các tiêu chí dưới đây:
+Dựa trên kết quả thực hiện công việc và quá trình học tập trong thời gian thực tập, tôi tự đánh giá bản thân theo các tiêu chí sau:
 
+### Các tiêu chí đánh giá bản thân
 
-| STT | Tiêu chí                            | Mô tả                                                                                            | Tốt | Khá | Trung bình |
-| --- | ----------------------------------- | ------------------------------------------------------------------------------------------------ | --- | --- | ---------- |
-| 1   | **Kiến thức và kỹ năng chuyên môn** | Hiểu biết về ngành, áp dụng kiến thức vào thực tế, kỹ năng sử dụng công cụ, chất lượng công việc | ✅   | ☐   | ☐          |
-| 2   | **Khả năng học hỏi**                | Tiếp thu kiến thức mới, học hỏi nhanh                                                            | ☐   | ✅   | ☐          |
-| 3   | **Chủ động**                        | Tự tìm hiểu, nhận nhiệm vụ mà không chờ chỉ dẫn                                                  | ✅   | ☐   | ☐          |
-| 4   | **Tinh thần trách nhiệm**           | Hoàn thành công việc đúng hạn, đảm bảo chất lượng                                                | ✅   | ☐   | ☐          |
-| 5   | **Kỷ luật**                         | Tuân thủ giờ giấc, nội quy, quy trình làm việc                                                   | ☐   | ☐   | ✅          |
-| 6   | **Tính cầu tiến**                   | Sẵn sàng nhận feedback và cải thiện bản thân                                                     | ☐   | ✅   | ☐          |
-| 7   | **Giao tiếp**                       | Trình bày ý tưởng, báo cáo công việc rõ ràng                                                     | ☐   | ✅   | ☐          |
-| 8   | **Hợp tác nhóm**                    | Làm việc hiệu quả với đồng nghiệp, tham gia nhóm                                                 | ✅   | ☐   | ☐          |
-| 9   | **Ứng xử chuyên nghiệp**            | Tôn trọng đồng nghiệp, đối tác, môi trường làm việc                                              | ✅   | ☐   | ☐          |
-| 10  | **Tư duy giải quyết vấn đề**        | Nhận diện vấn đề, đề xuất giải pháp, sáng tạo                                                    | ☐   | ✅   | ☐          |
-| 11  | **Đóng góp vào dự án/tổ chức**      | Hiệu quả công việc, sáng kiến cải tiến, ghi nhận từ team                                         | ✅   | ☐   | ☐          |
-| 12  | **Tổng thể**                        | Đánh giá chung về toàn bộ quá trình thực tập                                                     | ✅   | ☐   | ☐          |
+| STT | Tiêu chí | Nội dung đánh giá | Tốt | Khá | Trung bình |
+| --- | --- | --- | :---: | :---: | :---: |
+| 1 | Kiến thức và kỹ năng chuyên môn | Vận dụng kiến thức kỹ thuật vào các công việc thực tế | ✅ | ☐ | ☐ |
+| 2 | Khả năng học hỏi | Thích nghi với công nghệ mới và chủ động tiếp thu kiến thức | ✅ | ☐ | ☐ |
+| 3 | Tính chủ động | Tích cực nghiên cứu và hoàn thành các nhiệm vụ được giao | ✅ | ☐ | ☐ |
+| 4 | Tinh thần trách nhiệm | Có trách nhiệm với nhiệm vụ được giao và bảo đảm chất lượng công việc | ✅ | ☐ | ☐ |
+| 5 | Tính kỷ luật | Tuân thủ tiến độ, nội quy và quy trình làm việc | ✅ | ☐ | ☐ |
+| 6 | Tinh thần cầu tiến | Tiếp thu ý kiến đóng góp và không ngừng cải thiện bản thân | ✅ | ☐ | ☐ |
+| 7 | Kỹ năng giao tiếp | Trao đổi thông tin và trình bày ý tưởng rõ ràng | ✅ | ☐ | ☐ |
+| 8 | Kỹ năng làm việc nhóm | Phối hợp hiệu quả với các thành viên trong nhóm | ✅ | ☐ | ☐ |
+| 9 | Tác phong làm việc | Duy trì thái độ tôn trọng và chuyên nghiệp | ✅ | ☐ | ☐ |
+| 10 | Kỹ năng giải quyết vấn đề | Phân tích các vấn đề kỹ thuật và xác định giải pháp phù hợp | ✅ | ☐ | ☐ |
+| 11 | Đóng góp cho dự án và nhóm | Tích cực hỗ trợ các hoạt động nhóm và quá trình phát triển dự án | ✅ | ☐ | ☐ |
+| 12 | **Đánh giá chung** | Kết quả thực hiện công việc trong suốt quá trình thực tập | ✅ | ☐ | ☐ |
 
-### Cần cải thiện
+### Những điểm cần cải thiện
 
-* Nâng cao tính kỹ luật, chấp hành nghiêm chỉnh nội quy của công ty hoặc bất kỳ trong một tổ chức nào
-* Cải thiện trong cách tư duy giải quyết vấn đề
-* Học cách giao tiếp tốt hơn trong giao tiếp hằng ngày và trong công việc, xử lý tình huống
+Mặc dù đã đạt được những tiến bộ nhất định trong quá trình thực tập, tôi nhận thấy bản thân vẫn cần tiếp tục cải thiện và phát triển ở một số khía cạnh:
+
+* Nâng cao kiến thức chuyên sâu về bảo mật đám mây AWS và các kiến trúc đám mây nâng cao.
+* Cải thiện kỹ năng phân tích và xử lý các sự cố kỹ thuật phức tạp.
+* Nâng cao khả năng sử dụng tiếng Anh chuyên ngành và kỹ năng thuyết trình.
+* Cải thiện kỹ năng quản lý thời gian khi thực hiện nhiều nhiệm vụ cùng lúc.
+* Tích lũy thêm kinh nghiệm thực tế trong việc thiết kế các giải pháp đám mây an toàn, có khả năng mở rộng và độ tin cậy cao.
+
+Nhìn chung, kỳ thực tập tại First Cloud AI Journey là một cột mốc ý nghĩa trong quá trình học tập và phát triển nghề nghiệp của tôi. Chương trình giúp tôi kết nối kiến thức chuyên ngành An toàn thông tin với các công nghệ đám mây thực tế, đồng thời xây dựng nền tảng vững chắc hơn để theo đuổi định hướng nghề nghiệp trong lĩnh vực Cloud Security trong tương lai.
