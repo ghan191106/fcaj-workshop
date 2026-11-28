@@ -1,24 +1,20 @@
 ---
 title: "Workshop"
-date: 2026-09-14
+date: 2026-11-28
 weight: 5
 chapter: false
-pre: " <b> 5. </b> "
+pre: "<b>5. </b>"
 ---
 
-# Xây dựng hệ thống phát hiện Phishing trên AWS – Trust Check
+# Xây dựng hệ thống phát hiện lừa đảo Serverless trên AWS (Trust Check)
 
-Workshop hướng dẫn triển khai ứng dụng web phân tích URL, email và file bằng các dịch vụ AWS xử lý bất đồng bộ và cơ chế đánh giá rủi ro có giải thích.
+Trong workshop này, bạn sẽ tự xây dựng hệ thống Trust Check. Hệ thống kiểm tra các đường liên kết, email hoặc tệp tin để phát hiện những dấu hiệu lừa đảo và hoạt động hoàn toàn trên các dịch vụ serverless của AWS. Kết quả trả về là điểm tin cậy từ 0 đến 100, kèm theo lý do giải thích cho từng điểm bị trừ.
 
 ### Nội dung
+
 1. [Tổng quan](5.1-workshop-overview/)
-2. [Chuẩn bị](5.2-prerequiste/)
+2. [Điều kiện tiên quyết](5.2-prerequisites/)
 3. [Kiến trúc và luồng dữ liệu](5.3-architecture/)
-4. [Hướng dẫn triển khai](5.4-lab-guide/)
-5. [Kiểm thử và giám sát](5.5-testing-validation/)
-6. [Dọn dẹp tài nguyên](5.6-cleanup/)
-
-
-### Tài liệu tham khảo
-- [Trust Check repository](https://github.com/thgdoge/AWS-Phishing-Detection)
-- [Team workshop reference](https://tran-phu-security.github.io/aws-workshop/5-workshop/)
+4. [Hướng dẫn thực hành từng bước](5.4-step-by-step-lab-guide/)
+5. [Kiểm thử và giám sát](5.5-testing-and-monitoring/)
+6. [Dọn dẹp tài nguyên](5.6-clean-up/)

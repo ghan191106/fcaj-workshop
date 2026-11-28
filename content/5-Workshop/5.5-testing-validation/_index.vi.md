@@ -1,25 +1,12 @@
 ---
 title: "Kiểm thử và giám sát"
-date: 2026-09-14
+date: 2026-11-28
 weight: 5
 chapter: false
-pre: " <b> 5.5. </b> "
+pre: "<b>5.5. </b>"
 ---
 
-### Xác minh
-Thực hiện Unit Test, kiểm thử chức năng và End-to-End. So sánh kết quả với kỳ vọng; kiểm tra CloudWatch và DynamoDB.
+Sau khi hệ thống được xây dựng hoàn chỉnh, phần này sẽ kiểm tra khả năng hoạt động chính xác của hệ thống, bao gồm cách xử lý dữ liệu đầu vào không hợp lệ, các job xử lý thất bại và các kết quả được lưu trong bộ nhớ đệm.
 
-1. [Kiểm thử chức năng](5.5.1-functional/)
-2. [Kiểm thử lỗi và Cache](5.5.2-errors-cache/)
-
-
-![Minh họa End-to-End](/images/5-Workshop/end-to-end.png)
-
-*Minh họa End-to-End.*
-
-
-
-### Tài liệu tham khảo
-- [Trust Check repository](https://github.com/thgdoge/AWS-Phishing-Detection)
-- [Team workshop reference](https://tran-phu-security.github.io/aws-workshop/5-workshop/5.5-testing-validation/)
-- REPORT demo.docx (project documentation and demonstration figures).
+1. [Kiểm thử chức năng](5.5.1-functional-testing/)
+2. [Kiểm thử lỗi và bộ nhớ đệm](5.5.2-error-and-cache-testing/)

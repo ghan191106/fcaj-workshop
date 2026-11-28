@@ -43,12 +43,6 @@ Sự kiện giúp tôi hiểu rõ hơn về kiến trúc hướng sự kiện (E
 
 Nội dung chia sẻ về Amazon SQS có liên quan trực tiếp đến dự án Trust Check của tôi, đặc biệt trong việc nâng cao độ tin cậy của quy trình phát hiện mối đe dọa bất đồng bộ bằng Amazon SQS và AWS Lambda.
 
-### Một số hình ảnh tại sự kiện
-
-![AWS First Cloud AI Journey Community Day](/images/4-EventParticipated/event2-01.jpg)
-
-![Hình ảnh tham gia sự kiện](/images/4-EventParticipated/event2-02.jpg)
-
 ### Tổng kết
 
 Nhìn chung, sự kiện giúp tôi củng cố kiến thức về kỹ thuật đám mây và tiếp thu những kinh nghiệm thực tiễn có giá trị để cải thiện dự án trong quá trình thực tập.

@@ -1,25 +1,41 @@
 ---
 title: "Prepare the source code"
+date: 2026-11-28
 weight: 1
 chapter: false
-pre: "<b>5.4.1.</b> "
+pre: "<b>5.4.1. </b>"
 ---
 
-From the cloned repository, open the backend folder and run the local checks.
+Before creating any AWS resources, confirm that the source code runs correctly on the local machine and build the deployment package for the two worker functions.
+
+### Run the test suite
+
+Open PowerShell, change to the `backend` folder of the source code cloned in section 5.2, and run:
 
 ```powershell
-cd backend
+cd AWS-Phishing-Detection\backend
 python -m unittest discover -s tests -t .
+```
+
+The test suite needs no network connection or AWS account. A successful run ends with the line `Ran ... tests` followed by `OK`.
+
+![Test suite result](/images/5-Workshop/5.4-lab-guide/5.4.1-source/unitest.png)
+
+The output may contain `Traceback` lines. These are logs from error cases that the tests trigger on purpose and are not real failures. The result is determined by the last line.
+
+### Build the deployment package
+
+In the `backend` folder, run:
+
+```powershell
 python build_zip.py
 ```
 
-Confirm the final test status is `OK`. Inspect `dist/detect-workers.zip`; the worker modules and shared packages must be at the archive root. Keep `ingest_lambda.py` and `status_lambda.py` for the API functions. Do not upload credentials with the archive.
+The command creates `dist\detect-workers.zip` (about 33 KB). The package contains the two handlers `fast_detect_worker.py` and `file_detect_worker.py` at the root of the zip, together with the `common` and `detectors` folders.
 
+`FastDetectWorker` and `FileDetectWorker` share this package. `IngestLambda` and `StatusLambda` are each a single Python file, `backend\ingest_lambda.py` and `backend\status_lambda.py`, and need no packaging.
 
-![Configuration illustration](diagram.svg)
+### Result
 
-*Figure: Original configuration illustration; not evidence of a completed deployment.*
-
-
----
-Reference: [Team workshop](https://tran-phu-security.github.io/aws-workshop/5-workshop/5.4-lab-guide/5.4.1-source/) · [Project repository](https://github.com/thgdoge/AWS-Phishing-Detection).
+- The test suite completes with status `OK`.
+- The file `backend\dist\detect-workers.zip` has been created.

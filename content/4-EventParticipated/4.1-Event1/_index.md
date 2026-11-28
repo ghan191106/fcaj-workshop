@@ -38,12 +38,6 @@ The event broadened my understanding of cloud engineering and the relationship b
 
 The knowledge gained was particularly useful for my Trust Check project, especially in database selection and reliable system design.
 
-### Some Event Photos
-
-![Fireside Chat with Dr. Werner Vogels](/images/4-EventParticipated/event1-01.jpg)
-
-![Event Participation](/images/4-EventParticipated/event1-02.jpg)
-
 ### Conclusion
 
 Overall, the event provided valuable technical insights and encouraged me to develop a broader engineering mindset.

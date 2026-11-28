@@ -1,24 +1,72 @@
 ---
 title: "Run the web frontend"
+date: 2026-11-28
 weight: 9
 chapter: false
-pre: "<b>5.4.9.</b> "
+pre: "<b>5.4.9. </b>"
 ---
 
-Open `frontend/js/config.js` and set `API_BASE` to your API Invoke URL. Preserve the other settings. From the repository root:
+The Trust Check web frontend is a static page written in HTML, CSS and JavaScript, located in the `frontend` folder of the source code. In this workshop it runs on the local machine and calls the API created in section 5.4.7.
+
+### Configure the API address
+
+The API address is declared in the file `frontend\js\config.js`.
+
+1. Open `frontend\js\config.js` in Visual Studio Code.
+2. Replace the `API_BASE` value with the **Invoke URL** recorded in section 5.4.7, without a trailing `/`:
+
+```javascript
+const CONFIG = {
+  API_BASE: "https://<api-id>.execute-api.ap-southeast-1.amazonaws.com",
+
+  POLL_INTERVAL_MS: 2000,
+  POLL_MAX_ATTEMPTS: { link: 30, email: 30, file: 45 },
+
+  MAX_FILE_MB: 10,
+  MAX_URL_CHARS: 2048,
+  MAX_EMAIL_CHARS: 20000,
+};
+```
+
+3. Save the file.
+
+This file holds public information only. Never put AWS keys, API keys or passwords in it.
+
+### Run the frontend
+
+Open PowerShell, change to the `frontend` folder and start a simple web server:
 
 ```powershell
-cd frontend
+cd AWS-Phishing-Detection\frontend
 python -m http.server 8000
 ```
 
-Visit `http://localhost:8000/index.html`. Use the exact origin configured for CORS. The interface accepts URLs (2048 characters), email content (20,000 characters) and files (10 MB). It polls for results every two seconds. If requests fail, inspect browser Network and Console panels, then check the API and worker logs.
+Open a browser and go to:
 
+```text
+http://localhost:8000/index.html
+```
 
-![Configuration illustration](diagram.svg)
+The port must be `8000` and the address must be `localhost`, because the CORS configuration of the S3 bucket in section 5.4.3 allows only the origin `http://localhost:8000`. Using another address (for example `127.0.0.1`) makes the browser block file uploads.
 
-*Figure: Original configuration illustration; not evidence of a completed deployment.*
+If the browser still shows an old version of the page, press `Ctrl + F5` to reload without the cache.
 
+![Trust Check web frontend](/images/5-Workshop/5.4-lab-guide/5.4.9-frontend/frontend.png)
 
----
-Reference: [Team workshop](https://tran-phu-security.github.io/aws-workshop/5-workshop/5.4-lab-guide/5.4.9-frontend/) · [Project repository](https://github.com/thgdoge/AWS-Phishing-Detection).
+### What the interface provides
+
+The interface has three tabs:
+
+| Tab | Input | Limit |
+| --- | --- | --- |
+| Link | A URL | Up to 2048 characters |
+| Email | The full email content. Paste the headers as well so SPF, DKIM and DMARC can be checked | Up to 20,000 characters |
+| File | A file chosen from the machine | Up to 10 MB |
+
+After submission, the interface asks for the result every 2 seconds until the job completes or the maximum number of attempts is reached.
+
+### Result
+
+- The page `http://localhost:8000/index.html` opens and shows the three tabs Link, Email and File.
+- `API_BASE` in `config.js` points to the Invoke URL of the API that was created.
+- The system is ready for testing in section 5.5.

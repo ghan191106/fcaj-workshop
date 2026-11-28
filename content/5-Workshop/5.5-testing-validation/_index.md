@@ -1,15 +1,12 @@
 ---
-title: "Testing and validation"
+title: "Testing and monitoring"
+date: 2026-11-28
 weight: 5
 chapter: false
-pre: "<b>5.5.</b> "
+pre: "<b>5.5. </b>"
 ---
 
-Validate the application with harmless samples before using real data. Record actual responses separately from expected outcomes. Inspect CloudWatch logs, queue metrics and DynamoDB items to diagnose problems.
+After the system is built, this section checks that it works correctly, including how it handles invalid input, failed jobs and cached results.
 
-1. [Functional testing](5.5.1-functional/)
-2. [Error and cache testing](5.5.2-errors-cache/)
-
-
----
-Reference: [Team workshop](https://tran-phu-security.github.io/aws-workshop/5-workshop/5.5-testing-validation/) · [Project repository](https://github.com/thgdoge/AWS-Phishing-Detection).
+1. [Functional testing](5.5.1-functional-testing/)
+2. [Error and cache testing](5.5.2-error-and-cache-testing/)

@@ -43,12 +43,6 @@ The event helped me better understand event-driven architectures and their pract
 
 The session on Amazon SQS was directly relevant to my Trust Check project, particularly in improving the reliability of asynchronous threat detection using Amazon SQS and AWS Lambda.
 
-### Some Event Photos
-
-![AWS First Cloud AI Journey Community Day](/images/4-EventParticipated/event2-01.jpg)
-
-![Event Participation](/images/4-EventParticipated/event2-02.jpg)
-
 ### Conclusion
 
 Overall, the event strengthened my cloud engineering knowledge and provided practical insights for improving my internship project.

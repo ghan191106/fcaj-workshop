@@ -1,24 +1,56 @@
 ---
-title: "Create DynamoDB tables"
+title: "Create the DynamoDB tables"
+date: 2026-11-28
 weight: 2
 chapter: false
-pre: "<b>5.4.2.</b> "
+pre: "<b>5.4.2. </b>"
 ---
 
-In DynamoDB, open Tables → Create table. Create both tables below with a String partition key and no sort key. Select customized provisioned capacity, 5 RCU and 5 WCU per table, with autoscaling disabled for this lab.
+The system uses two DynamoDB tables: `PhishingScanJobs` stores each scan job and its result, and `PhishingScanCache` stores results for reuse during 24 hours.
 
-| Table | Partition key | Retention |
-|---|---|---|
-| PhishingScanJobs | job_id | 7 days |
-| PhishingScanCache | target_hash | 24 hours |
+![DynamoDB tables](/images/5-Workshop/5.4-lab-guide/5.4.2-dynamodb/dynamodb-schema.png)
 
-After both tables are Active, open Additional settings → Time to Live and enable TTL on `expires_at` for each table. This attribute is an epoch timestamp in seconds. Expired records may remain visible until asynchronous deletion; application logic must verify expiry.
+### Create the PhishingScanJobs table
 
+1. Open the AWS Console and select the **Asia Pacific (Singapore) ap-southeast-1** Region.
+2. Open **DynamoDB**, choose **Tables** in the left menu, then choose **Create table**.
+3. Enter:
+    - **Table name:** `PhishingScanJobs`
+    - **Partition key:** `job_id`, type **String**
+    - Do not define a sort key.
+4. Under **Table settings**, choose **Customize settings**.
+5. Under **Read/write capacity settings**, choose **Provisioned**. For both **Read capacity** and **Write capacity**, set **Auto scaling** to **Off** and **Provisioned capacity units** to `5`.
+6. Choose **Create table**. Wait until the table status is **Active**.
 
-![Configuration illustration](diagram.svg)
+### Create the PhishingScanCache table
 
-*Figure: Original configuration illustration; not evidence of a completed deployment.*
+Repeat the steps above with:
 
+- **Table name:** `PhishingScanCache`
+- **Partition key:** `target_hash`, type **String**
+- **Capacity mode:** Provisioned, Read `5`, Write `5`, Auto scaling **Off**
 
----
-Reference: [Team workshop](https://tran-phu-security.github.io/aws-workshop/5-workshop/5.4-lab-guide/5.4.2-dynamodb/) · [Project repository](https://github.com/thgdoge/AWS-Phishing-Detection).
+5 RCU and 5 WCU per table fit within the permanent DynamoDB free tier (25 RCU and 25 WCU in total), which suits the scale of this workshop.
+
+### Turn on TTL for both tables
+
+TTL lets DynamoDB delete expired items automatically. Both tables use the same attribute name, `expires_at`, which stores the expiry time as Unix time (seconds).
+
+For each table in turn:
+
+1. Choose the table name to open its detail page.
+2. Open the **Additional settings** tab.
+3. In the **Time to Live (TTL)** section, choose **Turn on**.
+4. Enter **TTL attribute name:** `expires_at`, then choose **Turn on TTL**.
+
+| Table | Value of `expires_at` |
+| --- | --- |
+| `PhishingScanJobs` | Job creation time plus 7 days |
+| `PhishingScanCache` | Scan time plus 24 hours |
+
+DynamoDB removes expired items in the background, which can happen later than the expiry time. For that reason the code always checks `expires_at` itself before using a cached result, and does not rely on the item having been deleted.
+
+### Result
+
+- Both `PhishingScanJobs` and `PhishingScanCache` are **Active** in the Singapore Region.
+- Both have TTL turned on for the `expires_at` attribute.

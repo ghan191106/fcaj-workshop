@@ -38,12 +38,6 @@ Sự kiện giúp tôi mở rộng hiểu biết về kỹ thuật đám mây c�
 
 Những kiến thức tiếp thu được đặc biệt hữu ích đối với dự án Trust Check của tôi, nhất là trong việc lựa chọn cơ sở dữ liệu và thiết kế hệ thống có độ tin cậy cao.
 
-### Một số hình ảnh tại sự kiện
-
-![Buổi tọa đàm cùng Tiến sĩ Werner Vogels](/images/4-EventParticipated/event1-01.jpg)
-
-![Hình ảnh tham gia sự kiện](/images/4-EventParticipated/event1-02.jpg)
-
 ### Tổng kết
 
 Nhìn chung, sự kiện mang đến nhiều kiến thức kỹ thuật có giá trị và khuyến khích tôi phát triển tư duy kỹ thuật một cách toàn diện hơn.

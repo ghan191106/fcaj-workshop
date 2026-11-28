@@ -1,28 +1,68 @@
 ---
 title: "Clean-up"
+date: 2026-11-28
 weight: 6
 chapter: false
-pre: "<b>5.6.</b> "
+pre: "<b>5.6. </b>"
 ---
 
-Remove only resources created specifically for this workshop. Export any authorized evidence first and stop the local web server.
+The resources used in this workshop can keep generating charges if left in place, especially provisioned DynamoDB capacity, S3 data and CloudWatch logs. Once testing is complete, delete them in the order below. The order works from the outer layers inward, which avoids errors caused by resources that are still referenced.
 
-1. Delete the HTTP API to stop new submissions.
-2. Disable and remove Lambda event source mappings; then delete the four functions.
-3. Delete the two processing queues followed by the DLQ.
-4. Delete both DynamoDB tables after confirming no data is needed.
-5. Empty and delete the workshop S3 buckets (including any versions if applicable).
-6. Remove workshop-specific Parameter Store entries and rotate exposed credentials if necessary.
-7. Remove the four workshop IAM roles and their inline policies.
-8. Delete workshop CloudWatch log groups and review Billing for remaining resources.
+### Step 1: Delete API Gateway
 
-Do not delete shared resources or credentials used by other projects. Billing data can arrive with a delay.
+1. Open **API Gateway** and choose the HTTP API of the system.
+2. Choose **Actions**, choose **Delete**, then confirm.
 
+### Step 2: Delete the Lambda functions
 
-![Configuration illustration](diagram.svg)
+1. Open **Lambda**.
+2. Select the four functions `IngestLambda`, `StatusLambda`, `FastDetectWorker` and `FileDetectWorker`.
+3. Choose **Actions**, choose **Delete**, enter `confirm`, then confirm.
 
-*Figure: Original configuration illustration; not evidence of a completed deployment.*
+Deleting a function also deletes the event source mappings that connect it to SQS.
 
+### Step 3: Delete the SQS queues
 
----
-Reference: [Team workshop](https://tran-phu-security.github.io/aws-workshop/5-workshop/5.6-cleanup/) · [Project repository](https://github.com/thgdoge/AWS-Phishing-Detection).
+1. Open **SQS**.
+2. Select the three queues `phishing-fast-queue`, `phishing-file-queue` and `phishing-dlq` one at a time.
+3. Choose **Delete**, enter `delete`, then confirm.
+
+### Step 4: Delete the DynamoDB tables
+
+1. Open **DynamoDB** and choose **Tables**.
+2. Select the `PhishingScanJobs` table, choose **Delete**, then confirm.
+3. Repeat for the `PhishingScanCache` table.
+
+### Step 5: Delete the S3 buckets
+
+A bucket must be empty before it can be deleted.
+
+1. Open **S3** and choose the upload bucket (the `RAW_BUCKET` value).
+2. Choose **Empty**, enter `permanently delete`, then confirm.
+3. Choose **Delete**, enter the bucket name, then confirm.
+4. Repeat for the reports bucket (the `REPORTS_BUCKET` value), if it was created.
+
+### Step 6: Delete the IAM roles and policies
+
+1. Open **IAM** and choose **Roles**.
+2. Select the execution roles created in section 5.4.5, then choose **Delete**.
+3. Choose **Policies**, filter by **Customer managed**, then delete the policies that were created specifically for the system, if any.
+
+### Step 7: Delete the Parameter Store parameters
+
+1. Open **AWS Systems Manager** and choose **Parameter Store**.
+2. Select the parameters with the `/phishing/` prefix that were created for this workshop, choose **Delete**, then confirm.
+
+This step removes the API keys stored in section 5.4.8.
+
+### Step 8: Delete the CloudWatch log groups
+
+Log groups are not deleted together with the Lambda functions and can continue to incur storage charges.
+
+1. Open **CloudWatch**, choose **Logs**, then choose **Log groups**.
+2. Type `/aws/lambda/` in the search box.
+3. Select the log groups of the four functions above, choose **Actions**, choose **Delete log group(s)**, then confirm.
+
+### Final check
+
+Open each service above again and confirm that all resources created for the system have been removed. The **Billing and Cost Management** page can be checked the following day to make sure no further unexpected charges appear.
