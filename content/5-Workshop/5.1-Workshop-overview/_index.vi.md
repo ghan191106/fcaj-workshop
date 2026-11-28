@@ -1,19 +1,39 @@
 ---
-title : "Giới thiệu"
-date : 2024-01-01 
-weight : 1
-chapter : false
-pre : " <b> 5.1. </b> "
+title: "Tổng quan"
+date: 2026-09-14
+weight: 1
+chapter: false
+pre: " <b> 5.1. </b> "
 ---
 
-#### Giới thiệu về VPC Endpoint
+### Giới thiệu
+Trust Check kết hợp luật heuristic, phân tích tĩnh và dữ liệu độ tin cậy bên ngoài. Workshop sử dụng vùng Singapore (`ap-southeast-1`), Python 3.12 và giao diện HTML/CSS/JavaScript chạy cục bộ. Thời lượng dự kiến 2–3 giờ.
 
-+ Điểm cuối VPC (endpoint) là thiết bị ảo. Chúng là các thành phần VPC có thể mở rộng theo chiều ngang, dự phòng và có tính sẵn sàng cao. Chúng cho phép giao tiếp giữa tài nguyên điện toán của bạn và dịch vụ AWS mà không gây ra rủi ro về tính sẵn sàng.
-+ Tài nguyên điện toán đang chạy trong VPC có thể truy cập Amazon S3 bằng cách sử dụng điểm cuối Gateway. Interface Endpoint  PrivateLink có thể được sử dụng bởi tài nguyên chạy trong VPC hoặc tại TTDL.
+### Trust Score
+| Điểm | Phân loại |
+| --- | --- |
+| 80–100 | SAFE – An toàn |
+| 50–79 | SUSPICIOUS – Đáng ngờ |
+| 0–49 | DANGEROUS – Nguy hiểm |
 
-#### Tổng quan về workshop
-Trong workshop này, bạn sẽ sử dụng hai VPC.
-+ **"VPC Cloud"** dành cho các tài nguyên cloud như Gateway endpoint và EC2 instance để kiểm tra.
-+ **"VPC On-Prem"** mô phỏng môi trường truyền thống như nhà máy hoặc trung tâm dữ liệu của công ty. Một EC2 Instance chạy phần mềm StrongSwan VPN đã được triển khai trong "VPC On-prem" và được cấu hình tự động để thiết lập đường hầm VPN Site-to-Site với AWS Transit Gateway. VPN này mô phỏng kết nối từ một vị trí tại TTDL (on-prem) với AWS cloud. Để giảm thiểu chi phí, chỉ một phiên bản VPN được cung cấp để hỗ trợ workshop này. Khi lập kế hoạch kết nối VPN cho production workloads của bạn, AWS khuyên bạn nên sử dụng nhiều thiết bị VPN để có tính sẵn sàng cao.
+Confidence (HIGH, MEDIUM, LOW) phản ánh mức độ đầy đủ của bằng chứng; SAFE không bảo đảm an toàn tuyệt đối. Phân tích thất bại được báo là SCAN ERROR.
 
-![overview](/images/5-Workshop/5.1-Workshop-overview/diagram1.png)
+### Mục tiêu
+- Triển khai API Gateway, bốn Lambda, SQS, DynamoDB và S3.
+- Tích hợp nguồn độ tin cậy, theo dõi Job và đọc kết quả.
+- Kiểm tra luồng hoạt động và dọn dẹp tài nguyên.
+
+### Phạm vi và hạn chế
+Detector sử dụng luật thay vì ML; phân tích file là phân tích tĩnh, YARA-lite không phải YARA đầy đủ và ClamAV cần clamscan. Dấu hiệu xác thực email lấy từ Header đã cung cấp. Chưa hỗ trợ đăng nhập và xuất PDF. Chi phí phụ thuộc mức sử dụng; kiểm tra Billing.
+![Kiến trúc tổng thể](/images/5-Workshop/architecture.png)
+
+*Kiến trúc tổng thể.*
+
+![Ví dụ phân loại điểm](/images/5-Workshop/score-examples.png)
+
+*Ví dụ phân loại điểm.*
+
+
+
+
+

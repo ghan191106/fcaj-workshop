@@ -1,5 +1,5 @@
 ---
-title: "Self-Assessment"
+title: "Self-Evaluation"
 date: 2026-09-14
 weight: 6
 chapter: false

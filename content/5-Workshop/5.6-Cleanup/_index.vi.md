@@ -1,37 +1,26 @@
 ---
-title : "Dọn dẹp tài nguyên"
-date : 2024-01-01
-weight : 6
-chapter : false
-pre : " <b> 5.6. </b> "
+title: "Dọn dẹp tài nguyên"
+date: 2026-09-14
+weight: 6
+chapter: false
+pre: " <b> 5.6. </b> "
 ---
 
-#### Dọn dẹp tài nguyên
+### Xóa tài nguyên Lab
+Trước khi xóa, lưu bằng chứng không nhạy cảm cần thiết và xác nhận tài nguyên chỉ thuộc Lab này. Thao tác xóa không thể hoàn tác.
+1. Dừng Frontend Server và xóa HTTP API của Lab để ngừng nhận yêu cầu mới.
+2. Tắt/xóa Event Source Mapping của Worker, sau đó xóa bốn Lambda của Lab.
+3. Xóa hai Queue xử lý và DLQ sau khi xác nhận không còn Job cần giữ.
+4. Xóa hai bảng DynamoDB của Lab sau khi lưu bản ghi cần thiết.
+5. Làm trống S3 Bucket của Lab (gồm Versions nếu bật), sau đó xóa Bucket.
+6. Xóa Parameter `/phishing/` được tạo riêng cho Lab nếu có; thu hồi Key bên ngoài không còn sử dụng nếu phù hợp.
+7. Xóa IAM Role và Inline Policy của Lab; xóa Log Group và Alarm CloudWatch không còn cần thiết.
+8. Kiểm tra Billing và Cost Explorer để phát hiện chi phí còn lại. Không xóa tài nguyên dùng chung hoặc Production.
 
-Xin chúc mừng bạn đã hoàn thành xong lab này!
-Trong lab này, bạn đã học về các mô hình kiến trúc để truy cập Amazon S3 mà không sử dụng Public Internet.
+Report ước tính 7,68 USD/tháng cho 10.000 lượt quét trước Credits theo mô hình Provisioned Capacity giả định. Đây không phải hóa đơn thực tế. Cảnh báo ngân sách không tự động ngừng tiêu thụ tài nguyên.
 
-+ Bằng cách tạo Gateway endpoint, bạn đã cho phép giao tiếp trực tiếp giữa các tài nguyên EC2 và Amazon S3, mà không đi qua Internet Gateway.
-Bằng cách tạo Interface endpoint, bạn đã mở rộng kết nối S3 đến các tài nguyên chạy trên trung tâm dữ liệu trên chỗ của bạn thông qua AWS Site-to-Site VPN hoặc Direct Connect.
 
-#### Dọn dẹp
-1. Điều hướng đến Hosted Zones trên phía trái của bảng điều khiển Route 53. Nhấp vào tên của  s3.us-east-1.amazonaws.com zone. Nhấp vào Delete và xác nhận việc xóa bằng cách nhập từ khóa "delete".
-
-![hosted zone](/images/5-Workshop/5.6-Cleanup/delete-zone.png)
-
-2. Disassociate Route 53 Resolver Rule - myS3Rule from "VPC Onprem" and Delete it. 
-
-![hosted zone](/images/5-Workshop/5.6-Cleanup/vpc.png)
-
-4.Mở console của CloudFormation và xóa hai stack CloudFormation mà bạn đã tạo cho bài thực hành này:
-+ PLOnpremSetup
-+ PLCloudSetup
-
-![delete stack](/images/5-Workshop/5.6-Cleanup/delete-stack.png)
-
-5. Xóa các S3 bucket
-
-+ Mở bảng điều khiển S3
-+ Chọn bucket chúng ta đã tạo cho lab, nhấp chuột và xác nhận là empty. Nhấp Delete và xác nhận delete.
-+ 
-![delete s3](/images/5-Workshop/5.6-Cleanup/delete-s3.png)
+### Tài liệu tham khảo
+- [Trust Check repository](https://github.com/thgdoge/AWS-Phishing-Detection)
+- [Team workshop reference](https://tran-phu-security.github.io/aws-workshop/5-workshop/5.6-cleanup/)
+- REPORT demo.docx (project documentation and demonstration figures).

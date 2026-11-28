@@ -1,18 +1,32 @@
 ---
-title : "Introduction"
-date : 2024-01-01 
-weight : 1 
-chapter : false
-pre : " <b> 5.1. </b> "
+title: "Overview"
+weight: 1
+chapter: false
+pre: "<b>5.1.</b> "
 ---
 
-#### VPC endpoints
-+ **VPC endpoints** are virtual devices. They are horizontally scaled, redundant, and highly available VPC components. They allow communication between your compute resources and AWS services without imposing availability risks.
-+ Compute resources running in VPC can access  **Amazon S3**  using a Gateway endpoint. PrivateLink interface endpoints can be used by compute resources running in VPC or on-premises.
+Trust Check examines URLs, email text and uploaded files. Findings are combined into a score and explanations so users can understand why an item appears risky.
 
-#### Workshop overview
-In this workshop, you will use two VPCs. 
-+ **"VPC Cloud"** is for cloud resources such as a  **Gateway endpoint** and an EC2 instance to test with. 
-+ **"VPC On-Prem"** simulates an on-premises environment such as a factory or corporate datacenter. An EC2 instance running strongSwan VPN software has been deployed in "VPC On-prem" and automatically configured to establish a Site-to-Site VPN tunnel with AWS Transit Gateway. This VPN simulates connectivity from an on-premises location to the AWS cloud. To minimize costs, only one VPN instance is provisioned to support this workshop. When planning VPN connectivity for your production workloads, AWS recommends using multiple VPN devices for high availability.
+| Score | Classification |
+|---|---|
+| 80–100 | SAFE |
+| 50–79 | SUSPICIOUS |
+| 0–49 | DANGEROUS |
 
-![overview](/images/5-Workshop/5.1-Workshop-overview/diagram1.png)
+Confidence describes the coverage of the assessment. A low-confidence SAFE result is not proof of safety.
+
+## Learning outcomes
+
+- Deploy an asynchronous application using Lambda, SQS and API Gateway.
+- Persist scan state and reusable results in DynamoDB.
+- Upload files through private S3 storage and signed requests.
+- Configure restricted execution roles and optional threat intelligence credentials.
+- Validate failure handling and remove resources after the lab.
+
+
+![Configuration illustration](diagram.svg)
+
+*Figure: Original configuration illustration; not evidence of a completed deployment.*
+
+
+---

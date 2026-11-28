@@ -1,32 +1,28 @@
 ---
-title : "Clean up"
-date : 2024-01-01
-weight : 6
-chapter : false
-pre : " <b> 5.6. </b> "
+title: "Clean-up"
+weight: 6
+chapter: false
+pre: "<b>5.6.</b> "
 ---
-Congratulations on completing this workshop! 
-In this workshop, you learned architecture patterns for accessing Amazon S3 without using the Public Internet. 
-+ By creating a gateway endpoint, you enabled direct communication between EC2 resources and Amazon S3, without traversing an Internet Gateway. 
-+ By creating an interface endpoint you extended S3 connectivity to resources running in your on-premises data center via AWS Site-to-Site VPN or Direct Connect. 
 
-#### clean up
-1. Navigate to Hosted Zones on the left side of Route 53 console. Click the name of *s3.us-east-1.amazonaws.com* zone. Click Delete and confirm deletion by typing delete. 
+Remove only resources created specifically for this workshop. Export any authorized evidence first and stop the local web server.
 
-![hosted zone](/images/5-Workshop/5.6-Cleanup/delete-zone.png)
+1. Delete the HTTP API to stop new submissions.
+2. Disable and remove Lambda event source mappings; then delete the four functions.
+3. Delete the two processing queues followed by the DLQ.
+4. Delete both DynamoDB tables after confirming no data is needed.
+5. Empty and delete the workshop S3 buckets (including any versions if applicable).
+6. Remove workshop-specific Parameter Store entries and rotate exposed credentials if necessary.
+7. Remove the four workshop IAM roles and their inline policies.
+8. Delete workshop CloudWatch log groups and review Billing for remaining resources.
 
-2. Disassociate the Route 53 Resolver Rule - myS3Rule from "VPC Onprem" and Delete it. 
+Do not delete shared resources or credentials used by other projects. Billing data can arrive with a delay.
 
-![hosted zone](/images/5-Workshop/5.6-Cleanup/vpc.png)
 
-4. Open the CloudFormation console  and delete the two CloudFormation Stacks that you created for this lab:
-+ PLOnpremSetup
-+ PLCloudSetup
+![Configuration illustration](diagram.svg)
 
-![delete stack](/images/5-Workshop/5.6-Cleanup/delete-stack.png)
+*Figure: Original configuration illustration; not evidence of a completed deployment.*
 
-5. Delete S3 buckets
-+ Open S3 console
-+ Choose the bucket we created for the lab, click and confirm empty. Click delete and confirm delete.
 
-![delete s3](/images/5-Workshop/5.6-Cleanup/delete-s3.png)
+---
+Reference: [Team workshop](https://tran-phu-security.github.io/aws-workshop/5-workshop/5.6-cleanup/) · [Project repository](https://github.com/thgdoge/AWS-Phishing-Detection).

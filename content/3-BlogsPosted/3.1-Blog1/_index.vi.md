@@ -8,37 +8,100 @@ pre: " <b> 3.1. </b> "
 
 # TÌM HIỂU AWS CONTINUUM: ĐƯA PENTEST VÀO TỪNG LẦN TRIỂN KHAI CI/CD
 
-Kiểm thử xâm nhập (Penetration Testing) truyền thống thường được thực hiện định kỳ, có thể tạo ra những khoảng trống bảo mật giữa các lần phát hành phần mềm.
+## 1. Giới thiệu
 
-AWS Continuum for Penetration Testing giới thiệu phương pháp tự động hóa quá trình kiểm thử bảo mật bằng cách tích hợp trực tiếp vào quy trình CI/CD.
+Việc phát hành phần mềm thường xuyên đòi hỏi quá trình kiểm tra bảo mật liên tục. AWS Continuum tích hợp kiểm thử xâm nhập vào quy trình triển khai ứng dụng.
 
-### Những điểm nổi bật cần biết
+![Kiến trúc AWS Continuum](/images/3-BlogsPosted/blog1.jpg)
 
-* Tự động hóa quá trình kiểm thử xâm nhập bằng các AI Agent.
-* Tích hợp Security Gate vào CI/CD Pipeline nhằm ngăn chặn mã nguồn chứa lỗ hổng được triển khai lên môi trường Production.
-* Áp dụng Scoped Penetration Testing để tập trung kiểm thử những thay đổi giữa Commit hiện tại và Commit đã được phê duyệt trước đó.
-* Phân loại phạm vi kiểm thử thành In Scope, Scoped Out và Scope Conflict.
-* Hỗ trợ xác thực OIDC nhằm tránh lưu trữ AWS Access Keys dài hạn.
-* Hỗ trợ hai chế độ Report-only và Block để từng bước áp dụng các yêu cầu bảo mật.
-* Giúp phân biệt các dấu hiệu tiềm ẩn lỗ hổng với những lỗ hổng đã được xác nhận có khả năng khai thác.
+*Kiến trúc AWS Continuum Pipeline Gate.*
 
-### Kiến thức rút ra
+## 2. Tìm hiểu các khái niệm bảo mật
 
-Kiểm thử bảo mật cần được tích hợp xuyên suốt vòng đời phát triển phần mềm thay vì chỉ thực hiện trước những lần phát hành lớn.
+### 2.1. SAST, DAST và SCA
 
-Scoped Penetration Testing giúp cân bằng giữa yêu cầu bảo mật và hiệu quả phát triển phần mềm. Đồng thời, việc sử dụng thông tin xác thực tạm thời và cơ chế kiểm soát truy cập phù hợp giúp nâng cao tính bảo mật của CI/CD Pipeline.
+- **SAST:** Phân tích tĩnh mã nguồn ứng dụng.
+- **DAST:** Kiểm thử bảo mật ứng dụng đang hoạt động.
+- **SCA:** Đánh giá bảo mật các thư viện phụ thuộc.
 
-### Hình ảnh minh họa
+### 2.2. Penetration Testing
 
-![Kiến trúc AWS Continuum Pipeline Gate](/images/3-BlogsPosted/blog1.png)
+Kiểm thử trong phạm vi được cấp phép nhằm đánh giá khả năng khai thác các điểm yếu bảo mật.
 
-*Hình 1. Kiến trúc AWS Continuum Pipeline Gate.*
+### 2.3. CI/CD Pipeline
 
-### Bài viết đã đăng
+Tự động hóa quá trình tích hợp, kiểm thử và triển khai phần mềm.
 
-<!-- Chèn đường dẫn bài đăng Facebook tại đây -->
+### 2.4. OpenID Connect (OIDC)
 
-### Tài liệu tham khảo
+Cung cấp thông tin xác thực AWS tạm thời thông qua liên kết danh tính.
 
-* AWS Security Blog - AWS Continuum for Penetration Testing.
-* AWS Documentation - Performing Penetration Testing.
+## 3. Hạn chế của kiểm thử bảo mật truyền thống
+
+Kiểm thử định kỳ có thể bỏ sót các lỗ hổng mới xuất hiện giữa những lần phát hành.
+
+## 4. Quy trình hoạt động của AWS Continuum
+
+Các thay đổi được triển khai lên Staging, kiểm thử và đánh giá trước khi đưa lên Production.
+
+### 4.1. Security Gate
+
+Ngưỡng mức độ nghiêm trọng quyết định liệu phát hiện bảo mật có ngăn chặn việc triển khai hay không.
+
+### 4.2. Kết quả Pipeline
+
+Cần phân biệt kết quả kiểm thử, xung đột phạm vi và lỗi cơ sở hạ tầng.
+
+## 5. Xác định phạm vi dựa trên thay đổi
+
+| Quyết định | Ý nghĩa |
+| --- | --- |
+| In scope | Thay đổi liên quan đến bảo mật cần được kiểm thử. |
+| Scoped out | Không có thay đổi liên quan đến bề mặt tấn công. |
+| Scope conflict | Thay đổi nằm ngoài phạm vi đã cấu hình. |
+
+## 6. Tích hợp vào CI/CD
+
+### 6.1. Cấu hình Penetration Test
+
+Xác định mục tiêu được cấp phép và phạm vi kiểm thử.
+
+### 6.2. Cấu hình IAM và OIDC
+
+Thiết lập Trust Policy và Permissions Policy phù hợp.
+
+### 6.3. Thêm Security Gate
+
+Yêu cầu hoàn thành kiểm tra bảo mật trước khi triển khai Production.
+
+## 7. Các chế độ triển khai
+
+### 7.1. Report-only Mode
+
+Thu thập kết quả mà không chặn triển khai.
+
+### 7.2. Block Mode
+
+Ngăn chặn triển khai theo ngưỡng bảo mật đã cấu hình.
+
+### 7.3. Lưu ý về Baseline
+
+Kiểm tra Commit Baseline khi chuyển đổi giữa các chế độ.
+
+## 8. Những lưu ý về bảo mật
+
+- Áp dụng nguyên tắc đặc quyền tối thiểu.
+- Kiểm tra các thay đổi chưa được kiểm thử.
+- Bảo vệ cấu hình Pipeline.
+
+## 9. Kết luận
+
+Kiểm thử xâm nhập liên tục là phương pháp bổ sung cho các hoạt động bảo mật ứng dụng hiện có.
+
+## Tài liệu tham khảo
+
+## Tài liệu tham khảo
+
+1. [AWS Security Blog – Kiểm thử xâm nhập trong mỗi lần triển khai với AWS Continuum](https://aws.amazon.com/blogs/security/penetration-testing-every-deployment-with-aws-continuum/)
+2. [Tài liệu AWS – Thực hiện kiểm thử xâm nhập từ CI/CD Pipeline](https://docs.aws.amazon.com/securityagent/latest/userguide/cicd-pentest.html)
+3. [Tài liệu AWS – Hướng dẫn tích hợp GitHub Actions](https://docs.aws.amazon.com/securityagent/latest/userguide/sample-cicd-github.html)
